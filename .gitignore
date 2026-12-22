@@ -1,0 +1,5 @@
+.env
+vnv/
+venv/
+.mypy_cache/
+__pycache__/index.html
