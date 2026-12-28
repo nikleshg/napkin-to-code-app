@@ -38,6 +38,8 @@ def loss_of(outputs, heat, size, offset, mask) -> torch.Tensor:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--init", type=Path, help="fine-tune from these weights")
+    ap.add_argument("--first-seed", type=int, default=0, help="draw pages from this seed on")
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--per-epoch", type=int, default=4000)
     ap.add_argument("--batch-size", type=int, default=16)
@@ -49,6 +51,8 @@ def main() -> None:
     torch.manual_seed(0)
     device = "mps" if torch.backends.mps.is_available() else "cpu"
     model = Detector().to(device)
+    if args.init:
+        model.load_state_dict(torch.load(args.init, map_location=device, weights_only=True))
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.02)
     steps = args.epochs * (args.per_epoch // args.batch_size)
     warmup = 300
@@ -73,7 +77,7 @@ def main() -> None:
     started = time.time() - (history[-1]["minutes"] * 60 if history else 0)
     for epoch in range(first, args.epochs):
         loader = DataLoader(
-            Synthetic(args.per_epoch, epoch * args.per_epoch, augment=True),
+            Synthetic(args.per_epoch, args.first_seed + epoch * args.per_epoch, augment=True),
             batch_size=args.batch_size,
             num_workers=args.workers,
             worker_init_fn=one_thread,

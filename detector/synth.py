@@ -52,6 +52,8 @@ class Pen:
             self.ink = (rng.randint(30, 70), rng.randint(50, 100), rng.randint(150, 210))
         else:  # red or green marker
             self.ink = rng.choice([(170, 40, 40), (30, 110, 60)])
+        if rng.random() < 0.15:  # a light hand
+            self.ink = tuple(min(200, v + rng.randint(60, 120)) for v in self.ink)
         self.width = rng.choice([1, 2, 2, 2, 3, 3, 4, 5])
         self.jitter = rng.uniform(0.4, 2.2)
         self.overshoot = rng.choice([0, 0, rng.uniform(0, 7)])
@@ -147,7 +149,8 @@ class Page:
         align = rng.choice(["left", "left", "centre"])
         if style < 0.45:  # handwritten words, sometimes two lines counted as one block
             size = min(h * 0.9, u * rng.uniform(3.5, 9))
-            lines = 2 if h > size * 2.4 and rng.random() < 0.3 else 1
+            lines = rng.choice([2, 2, 3]) if h > size * 2.4 and rng.random() < 0.45 else 1
+            lines = min(lines, max(1, int(h / (size * 1.15))))
             got = []
             for i in range(lines):
                 row = (x1, y1 + i * size * 1.15, x2, y1 + (i + 1) * size * 1.15)
@@ -165,7 +168,8 @@ class Page:
                 )
             return
         line_h = max(8, u * rng.uniform(2.5, 6))
-        lines = max(1, int(h / (line_h * 1.3)))
+        lead = rng.uniform(1.2, 2.4)  # loosely spaced lines are still one block of writing
+        lines = max(1, int(h / (line_h * lead)))
         if style < 0.7:  # one short squiggle
             lines = 1
         lines = rng.randint(1, min(lines, 9))
@@ -174,7 +178,7 @@ class Page:
         ruled = rng.random() < 0.3  # plain strokes instead of waves
         right = left
         for i in range(lines):
-            y = y1 + line_h * 0.5 + i * line_h * 1.3
+            y = y1 + line_h * 0.5 + i * line_h * lead
             end = left + width * (rng.uniform(0.55, 1.0) if i else 1.0)
             if ruled:
                 pen.line((left, y), (end, y + rng.uniform(-3, 3)))
@@ -185,7 +189,7 @@ class Page:
                     pen.squiggle(x, stop, y, line_h * 0.6)
                     x = stop + line_h * rng.uniform(0.3, 1.0)
             right = max(right, end)
-        self.label("text", (left, y1, right, y1 + line_h * (1.3 * lines - 0.3)))
+        self.label("text", (left, y1, right, y1 + line_h * (lead * (lines - 1) + 1)))
 
     def button(self, x1, y1, x2, y2):
         rng, pen = self.rng, self.pen
@@ -343,7 +347,15 @@ class Page:
         """Fill an area with rows of one to three cells."""
         rng, u = self.rng, self.unit
         y = y1
+        big = depth == 0 and rng.random() < 0.18  # one picture across much of the page
         while y2 - y > u * 5:
+            if big and y2 - y > u * 30 and rng.random() < 0.6:
+                h = min(y2 - y, (x2 - x1) * rng.uniform(0.45, 1.1))
+                inset = (x2 - x1) * rng.uniform(0, 0.08)
+                self.image(x1 + inset, y, x2 - inset, y + h)
+                y += h + u * rng.uniform(1.5, 5)
+                big = False
+                continue
             h = min(y2 - y, u * rng.choice([7, 9, 11, 13, 17, 24, 36]) * rng.uniform(0.8, 1.2))
             columns = rng.choices([1, 2, 3], [70, 20, 10])[0]
             if (x2 - x1) / columns < u * 14:
