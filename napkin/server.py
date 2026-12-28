@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import time
 from collections import deque
@@ -14,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from . import selfcheck
 from .generator import (
     DEFAULT_MODEL,
     WEB,
@@ -72,10 +74,11 @@ def create_app(
             "ok": True,
             "keyConfigured": bool(os.getenv("GOOGLE_API_KEY")),
             "model": os.getenv("GEMINI_MODEL") or DEFAULT_MODEL,
+            "selfCheck": selfcheck.available(),
         }
 
     @app.post("/api/generate", dependencies=[Depends(from_studio)])
-    def generate(file: UploadFile):
+    def generate(file: UploadFile, check: bool = False):
         raw = file.file.read(MAX_UPLOAD + 1)
         if len(raw) > MAX_UPLOAD:
             raise HTTPException(413, "Images must be 10 MB or smaller.")
@@ -83,7 +86,16 @@ def create_app(
             jpeg = prepare_image(raw)
         except BadImage as error:
             raise HTTPException(415, str(error)) from error
-        return {"html": make_generator().generate(jpeg)}
+        generator = make_generator()
+        html = generator.generate(jpeg)
+        if not check or not selfcheck.available():
+            return {"html": html}
+        try:
+            fixed, changed = selfcheck.self_correct(generator, jpeg, html)
+        except Exception:  # the check is a bonus; never lose the page that was already built
+            logging.getLogger(__name__).exception("self-check failed")
+            return {"html": html, "checked": False}
+        return {"html": fixed, "checked": True, "changed": changed > 0}
 
     @app.post("/api/refine", dependencies=[Depends(from_studio)])
     def refine(request: Refinement):

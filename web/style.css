@@ -71,6 +71,7 @@ main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap:
 .engine { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .engine p { flex: 1 1 220px; margin: 0; color: var(--muted); font-size: 0.82rem; line-height: 1.4; }
 .engine strong { color: var(--ink); }
+.engine label { flex-basis: 100%; font-size: 0.82rem; font-weight: 600; }
 #generate { padding: 13px; font-size: 1.15rem; font-weight: 800; }
 #generate:hover:not(:disabled) { transform: translateY(-2px); background: #ffe14d; }
 #output { position: relative; height: min(66vh, 700px); min-height: 400px; background: #f3f5fa; }
