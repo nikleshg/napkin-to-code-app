@@ -115,7 +115,8 @@ async function run(label, viaServer, viaBrowser, local = false) {
     const html = await (state.server && !local ? viaServer() : viaBrowser(key));
     state.versions.push({ label: `v${state.versions.length + 1}`, html });
     show(state.versions.length - 1);
-    say(`Done in ${Math.round((Date.now() - started) / 1000)} s.${state.checkNote}`);
+    const seconds = Math.round((Date.now() - started) / 1000);
+    say(`Done in ${seconds || "under 1"} s.${state.checkNote}`);
     return true;
   } catch (error) {
     say(error.message || "Something went wrong.", true);

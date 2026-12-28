@@ -1,4 +1,383 @@
 {
+  "detector": {
+    "structure": {
+      "matched": 78,
+      "expected": 99,
+      "on_page": 91,
+      "f1": 0.8210526315789474
+    },
+    "sketches": 16,
+    "checks_passed": 23,
+    "checks_total": 300,
+    "accuracy": 0.07666666666666666,
+    "perfect_pages": 0,
+    "text": {
+      "passed": 0,
+      "total": 91
+    },
+    "controls": {
+      "passed": 23,
+      "total": 50
+    },
+    "layout": {
+      "passed": 0,
+      "total": 159
+    },
+    "pages": {
+      "article": {
+        "score": 0.08333333333333333,
+        "passed": 1,
+        "total": 12,
+        "structure": {
+          "matched": 4,
+          "expected": 5,
+          "on_page": 5
+        },
+        "text": {
+          "passed": 0,
+          "total": 4
+        },
+        "controls": {
+          "passed": 1,
+          "total": 2
+        },
+        "layout": {
+          "passed": 0,
+          "total": 6
+        }
+      },
+      "booking": {
+        "score": 0.12,
+        "passed": 3,
+        "total": 25,
+        "structure": {
+          "matched": 6,
+          "expected": 6,
+          "on_page": 6
+        },
+        "text": {
+          "passed": 0,
+          "total": 6
+        },
+        "controls": {
+          "passed": 3,
+          "total": 4
+        },
+        "layout": {
+          "passed": 0,
+          "total": 15
+        }
+      },
+      "checkout": {
+        "score": 0.13636363636363635,
+        "passed": 3,
+        "total": 22,
+        "structure": {
+          "matched": 7,
+          "expected": 7,
+          "on_page": 7
+        },
+        "text": {
+          "passed": 0,
+          "total": 7
+        },
+        "controls": {
+          "passed": 3,
+          "total": 4
+        },
+        "layout": {
+          "passed": 0,
+          "total": 11
+        }
+      },
+      "contact": {
+        "score": 0.125,
+        "passed": 2,
+        "total": 16,
+        "structure": {
+          "matched": 4,
+          "expected": 5,
+          "on_page": 5
+        },
+        "text": {
+          "passed": 0,
+          "total": 5
+        },
+        "controls": {
+          "passed": 2,
+          "total": 4
+        },
+        "layout": {
+          "passed": 0,
+          "total": 7
+        }
+      },
+      "dashboard": {
+        "score": 0.0,
+        "passed": 0,
+        "total": 25,
+        "structure": {
+          "matched": 7,
+          "expected": 8,
+          "on_page": 7
+        },
+        "text": {
+          "passed": 0,
+          "total": 8
+        },
+        "controls": {
+          "passed": 0,
+          "total": 1
+        },
+        "layout": {
+          "passed": 0,
+          "total": 16
+        }
+      },
+      "gallery": {
+        "score": 0.1875,
+        "passed": 3,
+        "total": 16,
+        "structure": {
+          "matched": 8,
+          "expected": 8,
+          "on_page": 8
+        },
+        "text": {
+          "passed": 0,
+          "total": 5
+        },
+        "controls": {
+          "passed": 3,
+          "total": 4
+        },
+        "layout": {
+          "passed": 0,
+          "total": 7
+        }
+      },
+      "landing": {
+        "score": 0.05263157894736842,
+        "passed": 1,
+        "total": 19,
+        "structure": {
+          "matched": 7,
+          "expected": 7,
+          "on_page": 7
+        },
+        "text": {
+          "passed": 0,
+          "total": 6
+        },
+        "controls": {
+          "passed": 1,
+          "total": 4
+        },
+        "layout": {
+          "passed": 0,
+          "total": 9
+        }
+      },
+      "newsletter": {
+        "score": 0.15384615384615385,
+        "passed": 2,
+        "total": 13,
+        "structure": {
+          "matched": 1,
+          "expected": 5,
+          "on_page": 3
+        },
+        "text": {
+          "passed": 0,
+          "total": 4
+        },
+        "controls": {
+          "passed": 2,
+          "total": 3
+        },
+        "layout": {
+          "passed": 0,
+          "total": 6
+        }
+      },
+      "notfound": {
+        "score": 0.0,
+        "passed": 0,
+        "total": 11,
+        "structure": {
+          "matched": 0,
+          "expected": 4,
+          "on_page": 3
+        },
+        "text": {
+          "passed": 0,
+          "total": 4
+        },
+        "controls": {
+          "passed": 0,
+          "total": 1
+        },
+        "layout": {
+          "passed": 0,
+          "total": 6
+        }
+      },
+      "pricing": {
+        "score": 0.0,
+        "passed": 0,
+        "total": 34,
+        "structure": {
+          "matched": 8,
+          "expected": 10,
+          "on_page": 8
+        },
+        "text": {
+          "passed": 0,
+          "total": 10
+        },
+        "controls": {
+          "passed": 0,
+          "total": 3
+        },
+        "layout": {
+          "passed": 0,
+          "total": 21
+        }
+      },
+      "product": {
+        "score": 0.05555555555555555,
+        "passed": 1,
+        "total": 18,
+        "structure": {
+          "matched": 5,
+          "expected": 6,
+          "on_page": 6
+        },
+        "text": {
+          "passed": 0,
+          "total": 5
+        },
+        "controls": {
+          "passed": 1,
+          "total": 3
+        },
+        "layout": {
+          "passed": 0,
+          "total": 10
+        }
+      },
+      "profile": {
+        "score": 0.08333333333333333,
+        "passed": 1,
+        "total": 12,
+        "structure": {
+          "matched": 3,
+          "expected": 5,
+          "on_page": 3
+        },
+        "text": {
+          "passed": 0,
+          "total": 4
+        },
+        "controls": {
+          "passed": 1,
+          "total": 3
+        },
+        "layout": {
+          "passed": 0,
+          "total": 5
+        }
+      },
+      "search": {
+        "score": 0.1,
+        "passed": 1,
+        "total": 10,
+        "structure": {
+          "matched": 3,
+          "expected": 4,
+          "on_page": 4
+        },
+        "text": {
+          "passed": 0,
+          "total": 4
+        },
+        "controls": {
+          "passed": 1,
+          "total": 2
+        },
+        "layout": {
+          "passed": 0,
+          "total": 4
+        }
+      },
+      "settings": {
+        "score": 0.08695652173913043,
+        "passed": 2,
+        "total": 23,
+        "structure": {
+          "matched": 7,
+          "expected": 7,
+          "on_page": 7
+        },
+        "text": {
+          "passed": 0,
+          "total": 7
+        },
+        "controls": {
+          "passed": 2,
+          "total": 6
+        },
+        "layout": {
+          "passed": 0,
+          "total": 10
+        }
+      },
+      "signin": {
+        "score": 0.1111111111111111,
+        "passed": 2,
+        "total": 18,
+        "structure": {
+          "matched": 1,
+          "expected": 5,
+          "on_page": 5
+        },
+        "text": {
+          "passed": 0,
+          "total": 5
+        },
+        "controls": {
+          "passed": 2,
+          "total": 3
+        },
+        "layout": {
+          "passed": 0,
+          "total": 10
+        }
+      },
+      "todo": {
+        "score": 0.038461538461538464,
+        "passed": 1,
+        "total": 26,
+        "structure": {
+          "matched": 7,
+          "expected": 7,
+          "on_page": 7
+        },
+        "text": {
+          "passed": 0,
+          "total": 7
+        },
+        "controls": {
+          "passed": 1,
+          "total": 3
+        },
+        "layout": {
+          "passed": 0,
+          "total": 16
+        }
+      }
+    }
+  },
   "original": {
     "structure": {
       "matched": 71,
