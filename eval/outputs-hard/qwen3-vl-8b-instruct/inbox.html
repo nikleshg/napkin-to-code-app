@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Client</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex flex-col items-center p-4">
+    <div class="w-full max-w-4xl bg-white shadow-md rounded-lg overflow-hidden">
+        <div class="flex flex-col md:flex-row">
+            <div class="md:w-1/4 p-4 bg-gray-50 border-r border-gray-200">
+                <h2 class="text-xl font-semibold mb-4">Inbox</h2>
+                <div class="space-y-3">
+                    <button class="block w-full py-2 text-left border border-gray-300 rounded-md hover:bg-gray-100">Compose</button>
+                    <button class="block w-full py-2 text-left border border-gray-300 rounded-md hover:bg-gray-100">Sent</button>
+                    <button class="block w-full py-2 text-left border border-gray-300 rounded-md hover:bg-gray-100">Drafts</button>
+                    <button class="block w-full py-2 text-left border border-gray-300 rounded-md hover:bg-gray-100">Spam</button>
+                </div>
+            </div>
+            <div class="md:w-3/4 p-4">
+                <div class="flex justify-between items-center mb-4">
+                    <input type="text" placeholder="Search mail" class="w-full p-2 border border-gray-300 rounded-md">
+                    <div class="text-gray-500">Mia</div>
+                </div>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="mr-3">
+                            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.24L21 2"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-medium">Lunch Friday?</h3>
+                            <p class="text-sm text-gray-600">Noon at the corner place?</p>
+                        </div>
+                        <div class="text-gray-500">Mia</div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="mr-3">
+                            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6a3 3 0 11-6 0 3 3 0 01-3 3"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-medium">Invoice 88</h3>
+                            <p class="text-sm text-gray-600"></p>
+                        </div>
+                        <div class="text-gray-500">Raj</div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="mr-3">
+                            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.827 0L12 10l3 3 6 6"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-medium">Trip photos</h3>
+                            <p class="text-sm text-gray-600"></p>
+                        </div>
+                        <div class="text-gray-500">Lou</div>
+                    </div>
+                </div>
+                <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                    <h3 class="text-lg font-medium mb-2">Lunch Friday?</h3>
+                    <p class="text-gray-700 mb-4">Noon at the corner place?</p>
+                    <div class="mb-4">
+                        <textarea placeholder="Write a reply" class="w-full p-2 border border-gray-300 rounded-md resize-none"></textarea>
+                    </div>
+                    <button class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

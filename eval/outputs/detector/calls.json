@@ -1,0 +1,66 @@
+{
+  "signin": {
+    "seconds": 0.7,
+    "model": "our detector"
+  },
+  "contact": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "landing": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "pricing": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "profile": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "gallery": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "search": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "checkout": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "article": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "settings": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "newsletter": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "dashboard": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "booking": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "notfound": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "product": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "todo": {
+    "seconds": 0.1,
+    "model": "our detector"
+  }
+}

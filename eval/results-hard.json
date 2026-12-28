@@ -1,0 +1,796 @@
+{
+  "detector": {
+    "structure": {
+      "matched": 170,
+      "expected": 225,
+      "on_page": 196,
+      "f1": 0.8076009501187649,
+      "kinds": 180,
+      "kinds_f1": 0.8551068883610451
+    },
+    "sketches": 16,
+    "checks_passed": 41,
+    "checks_total": 958,
+    "accuracy": 0.04279749478079332,
+    "perfect_pages": 0,
+    "text": {
+      "passed": 0,
+      "total": 201
+    },
+    "controls": {
+      "passed": 41,
+      "total": 140
+    },
+    "layout": {
+      "passed": 0,
+      "total": 617
+    },
+    "pages": {
+      "admin": {
+        "score": 0.011627906976744186,
+        "passed": 1,
+        "total": 86,
+        "structure": {
+          "matched": 14,
+          "kinds": 16,
+          "expected": 20,
+          "on_page": 17
+        },
+        "text": {
+          "passed": 0,
+          "total": 20
+        },
+        "controls": {
+          "passed": 1,
+          "total": 9
+        },
+        "layout": {
+          "passed": 0,
+          "total": 57
+        }
+      },
+      "blog": {
+        "score": 0.03508771929824561,
+        "passed": 2,
+        "total": 57,
+        "structure": {
+          "matched": 12,
+          "kinds": 13,
+          "expected": 15,
+          "on_page": 13
+        },
+        "text": {
+          "passed": 0,
+          "total": 14
+        },
+        "controls": {
+          "passed": 2,
+          "total": 7
+        },
+        "layout": {
+          "passed": 0,
+          "total": 36
+        }
+      },
+      "compare": {
+        "score": 0.0,
+        "passed": 0,
+        "total": 63,
+        "structure": {
+          "matched": 12,
+          "kinds": 13,
+          "expected": 16,
+          "on_page": 13
+        },
+        "text": {
+          "passed": 0,
+          "total": 16
+        },
+        "controls": {
+          "passed": 0,
+          "total": 3
+        },
+        "layout": {
+          "passed": 0,
+          "total": 44
+        }
+      },
+      "event": {
+        "score": 0.11764705882352941,
+        "passed": 4,
+        "total": 34,
+        "structure": {
+          "matched": 9,
+          "kinds": 10,
+          "expected": 11,
+          "on_page": 10
+        },
+        "text": {
+          "passed": 0,
+          "total": 10
+        },
+        "controls": {
+          "passed": 4,
+          "total": 7
+        },
+        "layout": {
+          "passed": 0,
+          "total": 17
+        }
+      },
+      "inbox": {
+        "score": 0.02531645569620253,
+        "passed": 2,
+        "total": 79,
+        "structure": {
+          "matched": 13,
+          "kinds": 13,
+          "expected": 16,
+          "on_page": 14
+        },
+        "text": {
+          "passed": 0,
+          "total": 16
+        },
+        "controls": {
+          "passed": 2,
+          "total": 10
+        },
+        "layout": {
+          "passed": 0,
+          "total": 53
+        }
+      },
+      "m_booking": {
+        "score": 0.031746031746031744,
+        "passed": 2,
+        "total": 63,
+        "structure": {
+          "matched": 10,
+          "kinds": 10,
+          "expected": 12,
+          "on_page": 11
+        },
+        "text": {
+          "passed": 0,
+          "total": 11
+        },
+        "controls": {
+          "passed": 2,
+          "total": 9
+        },
+        "layout": {
+          "passed": 0,
+          "total": 43
+        }
+      },
+      "m_checkout": {
+        "score": 0.0410958904109589,
+        "passed": 3,
+        "total": 73,
+        "structure": {
+          "matched": 14,
+          "kinds": 14,
+          "expected": 15,
+          "on_page": 15
+        },
+        "text": {
+          "passed": 0,
+          "total": 13
+        },
+        "controls": {
+          "passed": 3,
+          "total": 9
+        },
+        "layout": {
+          "passed": 0,
+          "total": 51
+        }
+      },
+      "m_feed": {
+        "score": 0.05405405405405406,
+        "passed": 2,
+        "total": 37,
+        "structure": {
+          "matched": 8,
+          "kinds": 8,
+          "expected": 11,
+          "on_page": 8
+        },
+        "text": {
+          "passed": 0,
+          "total": 9
+        },
+        "controls": {
+          "passed": 2,
+          "total": 6
+        },
+        "layout": {
+          "passed": 0,
+          "total": 22
+        }
+      },
+      "m_login": {
+        "score": 0.09090909090909091,
+        "passed": 3,
+        "total": 33,
+        "structure": {
+          "matched": 6,
+          "kinds": 9,
+          "expected": 10,
+          "on_page": 9
+        },
+        "text": {
+          "passed": 0,
+          "total": 7
+        },
+        "controls": {
+          "passed": 3,
+          "total": 6
+        },
+        "layout": {
+          "passed": 0,
+          "total": 20
+        }
+      },
+      "m_player": {
+        "score": 0.023255813953488372,
+        "passed": 1,
+        "total": 43,
+        "structure": {
+          "matched": 8,
+          "kinds": 9,
+          "expected": 10,
+          "on_page": 9
+        },
+        "text": {
+          "passed": 0,
+          "total": 9
+        },
+        "controls": {
+          "passed": 1,
+          "total": 7
+        },
+        "layout": {
+          "passed": 0,
+          "total": 27
+        }
+      },
+      "m_profile": {
+        "score": 0.06451612903225806,
+        "passed": 4,
+        "total": 62,
+        "structure": {
+          "matched": 8,
+          "kinds": 8,
+          "expected": 11,
+          "on_page": 12
+        },
+        "text": {
+          "passed": 0,
+          "total": 10
+        },
+        "controls": {
+          "passed": 4,
+          "total": 10
+        },
+        "layout": {
+          "passed": 0,
+          "total": 42
+        }
+      },
+      "recipe": {
+        "score": 0.016129032258064516,
+        "passed": 1,
+        "total": 62,
+        "structure": {
+          "matched": 7,
+          "kinds": 7,
+          "expected": 15,
+          "on_page": 7
+        },
+        "text": {
+          "passed": 0,
+          "total": 14
+        },
+        "controls": {
+          "passed": 1,
+          "total": 9
+        },
+        "layout": {
+          "passed": 0,
+          "total": 39
+        }
+      },
+      "settings2": {
+        "score": 0.01639344262295082,
+        "passed": 1,
+        "total": 61,
+        "structure": {
+          "matched": 10,
+          "kinds": 10,
+          "expected": 15,
+          "on_page": 12
+        },
+        "text": {
+          "passed": 0,
+          "total": 13
+        },
+        "controls": {
+          "passed": 1,
+          "total": 11
+        },
+        "layout": {
+          "passed": 0,
+          "total": 37
+        }
+      },
+      "shop": {
+        "score": 0.07792207792207792,
+        "passed": 6,
+        "total": 77,
+        "structure": {
+          "matched": 18,
+          "kinds": 18,
+          "expected": 19,
+          "on_page": 18
+        },
+        "text": {
+          "passed": 0,
+          "total": 15
+        },
+        "controls": {
+          "passed": 6,
+          "total": 13
+        },
+        "layout": {
+          "passed": 0,
+          "total": 49
+        }
+      },
+      "signup": {
+        "score": 0.04838709677419355,
+        "passed": 3,
+        "total": 62,
+        "structure": {
+          "matched": 7,
+          "kinds": 8,
+          "expected": 13,
+          "on_page": 11
+        },
+        "text": {
+          "passed": 0,
+          "total": 12
+        },
+        "controls": {
+          "passed": 3,
+          "total": 10
+        },
+        "layout": {
+          "passed": 0,
+          "total": 40
+        }
+      },
+      "support": {
+        "score": 0.09090909090909091,
+        "passed": 6,
+        "total": 66,
+        "structure": {
+          "matched": 14,
+          "kinds": 14,
+          "expected": 16,
+          "on_page": 17
+        },
+        "text": {
+          "passed": 0,
+          "total": 12
+        },
+        "controls": {
+          "passed": 6,
+          "total": 14
+        },
+        "layout": {
+          "passed": 0,
+          "total": 40
+        }
+      }
+    }
+  },
+  "qwen3-vl-8b-instruct": {
+    "structure": {
+      "matched": 150,
+      "expected": 225,
+      "on_page": 228,
+      "f1": 0.6622516556291391,
+      "kinds": 210,
+      "kinds_f1": 0.9271523178807947
+    },
+    "sketches": 16,
+    "checks_passed": 930,
+    "checks_total": 958,
+    "accuracy": 0.9707724425887265,
+    "perfect_pages": 7,
+    "text": {
+      "passed": 201,
+      "total": 201
+    },
+    "controls": {
+      "passed": 127,
+      "total": 140
+    },
+    "layout": {
+      "passed": 602,
+      "total": 617
+    },
+    "pages": {
+      "admin": {
+        "score": 0.9883720930232558,
+        "passed": 85,
+        "total": 86,
+        "structure": {
+          "matched": 10,
+          "kinds": 20,
+          "expected": 20,
+          "on_page": 20
+        },
+        "text": {
+          "passed": 20,
+          "total": 20
+        },
+        "controls": {
+          "passed": 9,
+          "total": 9
+        },
+        "layout": {
+          "passed": 56,
+          "total": 57
+        }
+      },
+      "blog": {
+        "score": 0.9824561403508771,
+        "passed": 56,
+        "total": 57,
+        "structure": {
+          "matched": 11,
+          "kinds": 15,
+          "expected": 15,
+          "on_page": 15
+        },
+        "text": {
+          "passed": 14,
+          "total": 14
+        },
+        "controls": {
+          "passed": 7,
+          "total": 7
+        },
+        "layout": {
+          "passed": 35,
+          "total": 36
+        }
+      },
+      "compare": {
+        "score": 1.0,
+        "passed": 63,
+        "total": 63,
+        "structure": {
+          "matched": 13,
+          "kinds": 16,
+          "expected": 16,
+          "on_page": 16
+        },
+        "text": {
+          "passed": 16,
+          "total": 16
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 44,
+          "total": 44
+        }
+      },
+      "event": {
+        "score": 1.0,
+        "passed": 34,
+        "total": 34,
+        "structure": {
+          "matched": 1,
+          "kinds": 11,
+          "expected": 11,
+          "on_page": 11
+        },
+        "text": {
+          "passed": 10,
+          "total": 10
+        },
+        "controls": {
+          "passed": 7,
+          "total": 7
+        },
+        "layout": {
+          "passed": 17,
+          "total": 17
+        }
+      },
+      "inbox": {
+        "score": 0.8607594936708861,
+        "passed": 68,
+        "total": 79,
+        "structure": {
+          "matched": 12,
+          "kinds": 13,
+          "expected": 16,
+          "on_page": 18
+        },
+        "text": {
+          "passed": 16,
+          "total": 16
+        },
+        "controls": {
+          "passed": 7,
+          "total": 10
+        },
+        "layout": {
+          "passed": 45,
+          "total": 53
+        }
+      },
+      "m_booking": {
+        "score": 1.0,
+        "passed": 63,
+        "total": 63,
+        "structure": {
+          "matched": 9,
+          "kinds": 12,
+          "expected": 12,
+          "on_page": 12
+        },
+        "text": {
+          "passed": 11,
+          "total": 11
+        },
+        "controls": {
+          "passed": 9,
+          "total": 9
+        },
+        "layout": {
+          "passed": 43,
+          "total": 43
+        }
+      },
+      "m_checkout": {
+        "score": 0.9863013698630136,
+        "passed": 72,
+        "total": 73,
+        "structure": {
+          "matched": 12,
+          "kinds": 15,
+          "expected": 15,
+          "on_page": 15
+        },
+        "text": {
+          "passed": 13,
+          "total": 13
+        },
+        "controls": {
+          "passed": 9,
+          "total": 9
+        },
+        "layout": {
+          "passed": 50,
+          "total": 51
+        }
+      },
+      "m_feed": {
+        "score": 0.9459459459459459,
+        "passed": 35,
+        "total": 37,
+        "structure": {
+          "matched": 5,
+          "kinds": 11,
+          "expected": 11,
+          "on_page": 11
+        },
+        "text": {
+          "passed": 9,
+          "total": 9
+        },
+        "controls": {
+          "passed": 6,
+          "total": 6
+        },
+        "layout": {
+          "passed": 20,
+          "total": 22
+        }
+      },
+      "m_login": {
+        "score": 1.0,
+        "passed": 33,
+        "total": 33,
+        "structure": {
+          "matched": 6,
+          "kinds": 8,
+          "expected": 10,
+          "on_page": 8
+        },
+        "text": {
+          "passed": 7,
+          "total": 7
+        },
+        "controls": {
+          "passed": 6,
+          "total": 6
+        },
+        "layout": {
+          "passed": 20,
+          "total": 20
+        }
+      },
+      "m_player": {
+        "score": 1.0,
+        "passed": 43,
+        "total": 43,
+        "structure": {
+          "matched": 9,
+          "kinds": 10,
+          "expected": 10,
+          "on_page": 10
+        },
+        "text": {
+          "passed": 9,
+          "total": 9
+        },
+        "controls": {
+          "passed": 7,
+          "total": 7
+        },
+        "layout": {
+          "passed": 27,
+          "total": 27
+        }
+      },
+      "m_profile": {
+        "score": 0.967741935483871,
+        "passed": 60,
+        "total": 62,
+        "structure": {
+          "matched": 8,
+          "kinds": 9,
+          "expected": 11,
+          "on_page": 11
+        },
+        "text": {
+          "passed": 10,
+          "total": 10
+        },
+        "controls": {
+          "passed": 8,
+          "total": 10
+        },
+        "layout": {
+          "passed": 42,
+          "total": 42
+        }
+      },
+      "recipe": {
+        "score": 0.8709677419354839,
+        "passed": 54,
+        "total": 62,
+        "structure": {
+          "matched": 6,
+          "kinds": 9,
+          "expected": 15,
+          "on_page": 15
+        },
+        "text": {
+          "passed": 14,
+          "total": 14
+        },
+        "controls": {
+          "passed": 3,
+          "total": 9
+        },
+        "layout": {
+          "passed": 37,
+          "total": 39
+        }
+      },
+      "settings2": {
+        "score": 1.0,
+        "passed": 61,
+        "total": 61,
+        "structure": {
+          "matched": 12,
+          "kinds": 15,
+          "expected": 15,
+          "on_page": 19
+        },
+        "text": {
+          "passed": 13,
+          "total": 13
+        },
+        "controls": {
+          "passed": 11,
+          "total": 11
+        },
+        "layout": {
+          "passed": 37,
+          "total": 37
+        }
+      },
+      "shop": {
+        "score": 1.0,
+        "passed": 77,
+        "total": 77,
+        "structure": {
+          "matched": 17,
+          "kinds": 19,
+          "expected": 19,
+          "on_page": 19
+        },
+        "text": {
+          "passed": 15,
+          "total": 15
+        },
+        "controls": {
+          "passed": 13,
+          "total": 13
+        },
+        "layout": {
+          "passed": 49,
+          "total": 49
+        }
+      },
+      "signup": {
+        "score": 0.9838709677419355,
+        "passed": 61,
+        "total": 62,
+        "structure": {
+          "matched": 8,
+          "kinds": 12,
+          "expected": 13,
+          "on_page": 12
+        },
+        "text": {
+          "passed": 12,
+          "total": 12
+        },
+        "controls": {
+          "passed": 9,
+          "total": 10
+        },
+        "layout": {
+          "passed": 40,
+          "total": 40
+        }
+      },
+      "support": {
+        "score": 0.9848484848484849,
+        "passed": 65,
+        "total": 66,
+        "structure": {
+          "matched": 11,
+          "kinds": 15,
+          "expected": 16,
+          "on_page": 16
+        },
+        "text": {
+          "passed": 12,
+          "total": 12
+        },
+        "controls": {
+          "passed": 13,
+          "total": 14
+        },
+        "layout": {
+          "passed": 40,
+          "total": 40
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My tasks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-md">
+        <h1 class="text-3xl font-bold text-center mb-6">My tasks</h1>
+        <div class="flex mb-6">
+            <input type="text" placeholder="New task" class="flex-grow p-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button class="bg-blue-500 text-white px-4 py-2 rounded-r-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">Add</button>
+        </div>
+        <ul class="space-y-2 mb-6">
+            <li class="text-gray-800">Water the plants</li>
+            <li class="text-gray-800">Call the bank</li>
+            <li class="text-gray-800">Read chapter four</li>
+        </ul>
+        <button class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500">Clear done</button>
+    </div>
+</body>
+</html>

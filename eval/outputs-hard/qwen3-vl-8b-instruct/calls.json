@@ -1,0 +1,66 @@
+{
+  "m_login": {
+    "seconds": 45.0,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "m_feed": {
+    "seconds": 30.9,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "m_checkout": {
+    "seconds": 37.0,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "m_profile": {
+    "seconds": 56.3,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "m_booking": {
+    "seconds": 38.3,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "m_player": {
+    "seconds": 32.7,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "admin": {
+    "seconds": 39.4,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "shop": {
+    "seconds": 44.9,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "signup": {
+    "seconds": 52.0,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "blog": {
+    "seconds": 36.0,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "settings2": {
+    "seconds": 38.0,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "event": {
+    "seconds": 42.1,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "compare": {
+    "seconds": 30.8,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "inbox": {
+    "seconds": 57.2,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "recipe": {
+    "seconds": 31.7,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "support": {
+    "seconds": 49.9,
+    "model": "qwen3-vl:8b-instruct"
+  }
+}

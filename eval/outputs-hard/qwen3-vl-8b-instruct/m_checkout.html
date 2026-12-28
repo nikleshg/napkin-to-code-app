@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Basket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-200 p-6">
+    <div class="max-w-md mx-auto bg-white rounded-lg shadow-md p-6">
+        <div class="flex justify-between items-center mb-4">
+            <button class="text-blue-600 hover:text-blue-800 font-medium">Back</button>
+            <h1 class="text-2xl font-bold">Your basket</h1>
+        </div>
+
+        <div class="mb-4">
+            <div class="flex items-center justify-between">
+                <div class="w-20 h-20 bg-gray-300 rounded-md flex items-center justify-center">
+                    <img src="https://placehold.co/200x200" alt="Green tea" class="w-full h-full object-contain">
+                </div>
+                <div class="flex-1">
+                    <p class="font-medium">Green tea</p>
+                    <button class="mt-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-3 py-1 rounded">Remove</button>
+                </div>
+                <p class="text-right font-medium">$12</p>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <div class="flex items-center justify-between">
+                <div class="w-20 h-20 bg-gray-300 rounded-md flex items-center justify-center">
+                    <img src="https://placehold.co/200x200" alt="Tea pot" class="w-full h-full object-contain">
+                </div>
+                <div class="flex-1">
+                    <p class="font-medium">Tea pot</p>
+                    <button class="mt-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium px-3 py-1 rounded">Delete</button>
+                </div>
+                <p class="text-right font-medium">$30</p>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <div class="flex items-center">
+                <input type="text" placeholder="Promo code" class="flex-1 px-3 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-2 rounded-r-md">Apply</button>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <p class="font-medium">Total $42</p>
+        </div>
+
+        <div class="mb-4">
+            <label class="flex items-center">
+                <input type="checkbox" class="mr-2">
+                <span class="text-gray-700">Gift wrap</span>
+            </label>
+        </div>
+
+        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-md">Pay Now</button>
+    </div>
+</body>
+</html>

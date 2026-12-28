@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center p-4">
+    <div class="bg-white shadow-lg rounded-lg p-6 max-w-4xl w-full">
+        <h1 class="text-2xl font-bold mb-4 text-center">How can we help?</h1>
+        
+        <div class="flex flex-col md:flex-row gap-4 mb-6">
+            <input type="text" placeholder="Describe the problem" class="flex-grow p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">Search</button>
+        </div>
+        
+        <div class="flex flex-wrap justify-center gap-6 mb-6">
+            <div class="flex flex-col items-center">
+                <img src="https://placehold.co/64x64" alt="Image" class="w-16 h-16 mb-2">
+                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500">Billing</button>
+            </div>
+            <div class="flex flex-col items-center">
+                <img src="https://placehold.co/64x64" alt="Image" class="w-16 h-16 mb-2">
+                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500">Shipping</button>
+            </div>
+            <div class="flex flex-col items-center">
+                <img src="https://placehold.co/64x64" alt="Image" class="w-16 h-16 mb-2">
+                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500">Returns</button>
+            </div>
+            <div class="flex flex-col items-center">
+                <img src="https://placehold.co/64x64" alt="Image" class="w-16 h-16 mb-2">
+                <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500">Account</button>
+            </div>
+        </div>
+        
+        <h2 class="text-xl font-bold mb-4 text-center">Still stuck?</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="flex flex-col">
+                <label for="order-number" class="mb-1">Order number</label>
+                <input type="text" id="order-number" placeholder="Order number" class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div class="flex flex-col">
+                <label for="what-happened" class="mb-1">What happened</label>
+                <textarea id="what-happened" placeholder="What happened" class="p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+        </div>
+        
+        <div class="flex flex-wrap justify-center gap-4">
+            <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500">Call me back</button>
+            <button class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500">Open ticket</button>
+        </div>
+    </div>
+</body>
+</html>

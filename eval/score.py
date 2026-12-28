@@ -3,15 +3,17 @@
 python -m eval.score            # reads eval/outputs/<variant>/<sketch>.html; no API calls
 python -m eval.score hard       # the harder, photographed set in eval/outputs-hard
 
-Two kinds of check. "text", "controls" and "layout" find elements by their words. "structure"
-ignores words: it matches what is on the page to what is in the sketch by kind and relative
-position, so a tool that cannot read handwriting can still be compared on everything else.
+Two sorts of check. "text", "controls" and "layout" find elements by their words. "structure"
+ignores words, so a tool that cannot read handwriting can still be compared: "kinds" asks for the
+right number of each kind of element, and the position score also asks for each to sit in about
+the same place. Positions are strict: a faithful page that re-spaces things loses some.
 """
 
 from __future__ import annotations
 
 import json
 import sys
+from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
@@ -98,7 +100,14 @@ def structure(elements, probe) -> dict:
         if distance <= NEAR and i not in used_i and j not in used_j:
             used_i.add(i)
             used_j.add(j)
-    return {"matched": len(used_i), "expected": len(wanted), "on_page": len(got)}
+    # The same question without positions: are there as many of each kind as the sketch has?
+    kinds = Counter(k for k, _, _ in wanted) & Counter(k for k, _, _ in got)
+    return {
+        "matched": len(used_i),
+        "kinds": sum(kinds.values()),
+        "expected": len(wanted),
+        "on_page": len(got),
+    }
 
 
 def f1(matched: int, expected: int, on_page: int) -> float:
@@ -149,9 +158,9 @@ def main() -> None:
                 totals[part] = {"passed": passed, "total": total}
             passed = sum(r["passed"] for r in pages.values())
             total = sum(r["total"] for r in pages.values())
-            matched, expected, on_page = (
+            matched, kinds, expected, on_page = (
                 sum(r["structure"][k] for r in pages.values())
-                for k in ("matched", "expected", "on_page")
+                for k in ("matched", "kinds", "expected", "on_page")
             )
             report[folder.name] = {
                 "structure": {
@@ -159,6 +168,8 @@ def main() -> None:
                     "expected": expected,
                     "on_page": on_page,
                     "f1": f1(matched, expected, on_page),
+                    "kinds": kinds,
+                    "kinds_f1": f1(kinds, expected, on_page),
                 },
                 "sketches": len(pages),
                 "checks_passed": passed,
@@ -177,6 +188,7 @@ def main() -> None:
         print(
             f"{name}: {r['checks_passed']}/{r['checks_total']} ({r['accuracy']:.1%}), "
             f"{r['perfect_pages']}/{r['sketches']} perfect; {parts}; "
+            f"kinds F1 {r['structure']['kinds_f1']:.3f}; "
             f"structure F1 {r['structure']['f1']:.3f} "
             f"({r['structure']['matched']} of {r['structure']['expected']}, "
             f"{r['structure']['on_page']} on page)"

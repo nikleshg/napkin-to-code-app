@@ -1,0 +1,66 @@
+{
+  "m_login": {
+    "seconds": 0.6,
+    "model": "our detector"
+  },
+  "m_feed": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "m_checkout": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "m_profile": {
+    "seconds": 0.2,
+    "model": "our detector"
+  },
+  "m_booking": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "m_player": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "admin": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "shop": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "signup": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "blog": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "settings2": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "event": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "compare": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "inbox": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "recipe": {
+    "seconds": 0.1,
+    "model": "our detector"
+  },
+  "support": {
+    "seconds": 0.1,
+    "model": "our detector"
+  }
+}

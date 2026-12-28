@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Notes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-200 p-6">
+    <div class="max-w-4xl mx-auto">
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold">Field Notes</h1>
+            <nav class="flex space-x-4">
+                <a href="#" class="text-gray-700 hover:text-gray-900">Archive</a>
+                <a href="#" class="text-gray-700 hover:text-gray-900">About</a>
+            </nav>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <main class="lg:col-span-2">
+                <div class="relative">
+                    <img src="https://placehold.co/800x400" alt="Placeholder image" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-0"></div>
+                </div>
+                <h2 class="text-3xl font-bold mt-6 mb-2">Walking the Ridge</h2>
+                <p class="text-lg mb-6">Six hours, two lakes, one very wet map</p>
+                <button class="bg-gray-800 text-white px-4 py-2 rounded mb-4">Read story</button>
+                <div class="mt-6">
+                    <h3 class="text-xl font-semibold mb-2">Leave a comment</h3>
+                    <form class="flex flex-col">
+                        <textarea name="comment" placeholder="Say something" class="border border-gray-300 p-3 rounded mb-4"></textarea>
+                        <button type="submit" class="bg-gray-800 text-white px-4 py-2 rounded">Post</button>
+                    </form>
+                </div>
+            </main>
+
+            <aside class="lg:col-span-1">
+                <h3 class="text-2xl font-bold mb-4">Popular</h3>
+                <ul class="space-y-2">
+                    <li class="text-gray-700">winter kit list</li>
+                    <li class="text-gray-700">Best stoves</li>
+                    <li class="text-gray-700">map reading</li>
+                </ul>
+                <button class="mt-4 bg-gray-800 text-white px-4 py-2 rounded">See all</button>
+            </aside>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-3xl font-bold mb-4">Preferences</h1>
+        
+        <div class="flex space-x-4 mb-6">
+            <button class="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-100">General</button>
+            <button class="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-100">Alerts</button>
+            <button class="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-100">Security</button>
+        </div>
+
+        <div class="border-t border-gray-300 pt-4 mb-6">
+            <h2 class="text-2xl font-semibold mb-4">Notifications</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex items-center">
+                    <input type="checkbox" class="mr-2">
+                    <span>New messages</span>
+                </div>
+                <div class="flex items-center">
+                    <input type="checkbox" class="mr-2">
+                    <span>Product news</span>
+                </div>
+                <div class="flex items-center">
+                    <input type="checkbox" class="mr-2">
+                    <span>Weekly summary</span>
+                </div>
+                <div class="flex items-center">
+                    <input type="checkbox" class="mr-2">
+                    <span>Security alerts</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-300 pt-4 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-lg font-medium mb-2">Time zone</label>
+                    <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-lg font-medium mb-2">Language</label>
+                    <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-end space-x-4">
+            <button class="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-100">Discard</button>
+            <button class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Apply</button>
+        </div>
+    </div>
+</body>
+</html>

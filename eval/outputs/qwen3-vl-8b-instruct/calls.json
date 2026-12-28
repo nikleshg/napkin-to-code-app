@@ -1,0 +1,66 @@
+{
+  "signin": {
+    "seconds": 24.5,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "contact": {
+    "seconds": 27.9,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "landing": {
+    "seconds": 24.3,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "pricing": {
+    "seconds": 27.4,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "profile": {
+    "seconds": 19.6,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "gallery": {
+    "seconds": 23.5,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "search": {
+    "seconds": 15.4,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "checkout": {
+    "seconds": 30.3,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "article": {
+    "seconds": 25.3,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "settings": {
+    "seconds": 30.4,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "newsletter": {
+    "seconds": 25.1,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "dashboard": {
+    "seconds": 24.1,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "booking": {
+    "seconds": 27.8,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "notfound": {
+    "seconds": 16.4,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "product": {
+    "seconds": 20.7,
+    "model": "qwen3-vl:8b-instruct"
+  },
+  "todo": {
+    "seconds": 21.5,
+    "model": "qwen3-vl:8b-instruct"
+  }
+}
