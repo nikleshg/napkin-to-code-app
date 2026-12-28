@@ -90,6 +90,7 @@ async function post(path, options) {
   const response = await fetch(path, { method: "POST", ...options });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : `Request failed (${response.status}).`);
+  state.checkNote = "checked" in body ? (!body.checked ? " The self-check failed, so this is the first draft." : body.changed ? " The self-check made fixes." : " The self-check found nothing to fix.") : "";
   return body.html;
 }
 
@@ -105,6 +106,7 @@ async function run(label, viaServer, viaBrowser, local = false) {
   if (!state.server && !local && !key) return false;
   state.busy = true;
   update();
+  state.checkNote = "";
   const started = Date.now();
   const tick = () => say(`${label}… ${Math.round((Date.now() - started) / 1000)} s`);
   tick();
@@ -113,7 +115,7 @@ async function run(label, viaServer, viaBrowser, local = false) {
     const html = await (state.server && !local ? viaServer() : viaBrowser(key));
     state.versions.push({ label: `v${state.versions.length + 1}`, html });
     show(state.versions.length - 1);
-    say(`Done in ${Math.round((Date.now() - started) / 1000)} s.`);
+    say(`Done in ${Math.round((Date.now() - started) / 1000)} s.${state.checkNote}`);
     return true;
   } catch (error) {
     say(error.message || "Something went wrong.", true);
@@ -135,7 +137,7 @@ async function generate() {
   form.append("file", jpeg, "sketch.jpg");
   await run(
     "Reading your sketch",
-    () => post("api/generate", { body: form }),
+    () => post($("check").checked ? "api/generate?check=true" : "api/generate", { body: form }),
     (key) => browserGemini.generate(key, state.prompts, jpeg),
   );
 }
@@ -161,6 +163,7 @@ function setEngine(engine) {
   state.engine = engine;
   pick("[data-engine]", document.querySelector(`[data-engine="${engine}"]`));
   for (const note of all("[data-engine-note]")) note.hidden = note.dataset.engineNote !== engine;
+  $("check-option").hidden = !(state.canCheck && engine === "gemini");
 }
 
 function setSource(source) {
@@ -248,7 +251,9 @@ async function start() {
   update();
   state.prompts = await (await fetch("prompts.json")).json();
   try {
-    state.server = (await (await fetch("api/health")).json()).ok === true;
+    const health = await (await fetch("api/health")).json();
+    state.server = health.ok === true;
+    state.canCheck = health.selfCheck === true;
   } catch {
     state.server = false;
   }

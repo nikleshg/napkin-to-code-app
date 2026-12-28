@@ -99,6 +99,13 @@ class GeminiGenerator:
         image = types.Part.from_bytes(data=jpeg, mime_type="image/jpeg")
         return extract_html(self.ask([image, PROMPTS["generate"]]))
 
+    def compare(self, sketch: bytes, render: bytes, html: str) -> str:
+        """One self-check turn: the sketch, a screenshot of the page and its source."""
+        from google.genai import types
+
+        images = [types.Part.from_bytes(data=b, mime_type="image/jpeg") for b in (sketch, render)]
+        return self.ask([*images, f"{PROMPTS['check']}\n\n{html}"])
+
     def refine(self, html: str, instruction: str) -> str:
         prompt = f"{PROMPTS['refine']}\n\nRequested change: {instruction}\n\n{html}"
         return extract_html(self.ask([prompt]))
