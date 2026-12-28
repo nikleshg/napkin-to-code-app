@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Plan?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-slate-800 min-h-screen flex items-center justify-center p-4">
+    
+    <main class="w-full max-w-5xl bg-white border border-slate-300 shadow-sm p-6 sm:p-10 md:p-12 rounded-lg relative">
+        
+        <!-- Logo / Watermark top right -->
+        <div class="absolute top-6 right-6 sm:top-10 sm:right-10 text-slate-700 tracking-widest font-mono text-lg select-none">
+            WWW
+        </div>
+
+        <!-- Main Heading -->
+        <h1 class="text-3xl sm:text-4xl text-center mb-10 sm:mb-16 tracking-wide font-light text-slate-800">
+            Which plan?
+        </h1>
+
+        <!-- Pricing Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+            
+            <!-- Solo Plan -->
+            <div class="border-2 border-slate-700 p-6 flex flex-col justify-between rounded-sm bg-white shadow-sm hover:shadow-md transition-shadow">
+                <div>
+                    <h2 class="text-2xl font-medium mb-4 text-slate-800">Solo</h2>
+                    <div class="text-xl font-semibold mb-6 text-slate-700">$4 monthly</div>
+                    <ul class="space-y-3 text-slate-600 mb-8">
+                        <li class="flex items-center">1 project</li>
+                        <li class="flex items-center">Email help</li>
+                    </ul>
+                </div>
+                <button class="w-full border-2 border-slate-700 py-3 text-center text-slate-800 font-medium hover:bg-slate-700 hover:text-white transition-colors rounded-sm shadow-sm active:scale-95">
+                    Pick Solo
+                </button>
+            </div>
+
+            <!-- Studio Plan -->
+            <div class="border-2 border-slate-700 p-6 flex flex-col justify-between rounded-sm bg-white shadow-sm hover:shadow-md transition-shadow">
+                <div>
+                    <h2 class="text-2xl font-medium mb-4 text-slate-800">Studio</h2>
+                    <div class="text-xl font-semibold mb-6 text-slate-700">$12 monthly</div>
+                    <ul class="space-y-3 text-slate-600 mb-8">
+                        <li class="flex items-center">10 projects</li>
+                        <li class="flex items-center">chat help</li>
+                    </ul>
+                </div>
+                <button class="w-full border-2 border-slate-700 py-3 text-center text-slate-800 font-medium hover:bg-slate-700 hover:text-white transition-colors rounded-sm shadow-sm active:scale-95">
+                    Pick Studio
+                </button>
+            </div>
+
+            <!-- Agency Plan -->
+            <div class="border-2 border-slate-700 p-6 flex flex-col justify-between rounded-sm bg-white shadow-sm hover:shadow-md transition-shadow">
+                <div>
+                    <h2 class="text-2xl font-medium mb-4 text-slate-800">Agency</h2>
+                    <div class="text-xl font-semibold mb-6 text-slate-700">$39 monthly</div>
+                    <ul class="space-y-3 text-slate-600 mb-8">
+                        <li class="flex items-center">No limits</li>
+                        <li class="flex items-center">Phone help</li>
+                    </ul>
+                </div>
+                <button class="w-full border-2 border-slate-700 py-3 text-center text-slate-800 font-medium hover:bg-slate-700 hover:text-white transition-colors rounded-sm shadow-sm active:scale-95">
+                    Talk to us
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

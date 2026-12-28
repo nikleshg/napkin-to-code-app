@@ -15,6 +15,7 @@ WEB = Path(__file__).resolve().parents[1] / "web"
 PROMPTS = json.loads((WEB / "prompts.json").read_text())
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 MAX_SIDE = 1600
+REQUEST_TIMEOUT_MS = 180_000
 
 
 class BadImage(ValueError):
@@ -76,7 +77,11 @@ class GeminiGenerator:
         if not key:
             raise GenerationError("No GOOGLE_API_KEY is set. Add it to .env.", status=503)
         self.model = model or os.getenv("GEMINI_MODEL") or DEFAULT_MODEL
-        self._client = genai.Client(api_key=key)
+        from google.genai import types
+
+        # Without a limit a stalled request hangs the page or the benchmark indefinitely.
+        options = types.HttpOptions(timeout=REQUEST_TIMEOUT_MS)
+        self._client = genai.Client(api_key=key, http_options=options)
 
     def ask(self, contents: list) -> str:
         from google.genai import errors

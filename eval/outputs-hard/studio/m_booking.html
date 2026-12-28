@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a court</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-4">
+  <main class="w-full max-w-xl bg-white shadow-md rounded-2xl p-6 sm:p-8 border border-slate-200">
+    <h1 class="text-2xl sm:text-3xl font-semibold text-slate-800 mb-6 text-left tracking-tight">Book a court</h1>
+
+    <div class="mb-6">
+      <img src="https://placehold.co/600x250" alt="Court placeholder" class="w-full h-48 sm:h-56 object-cover rounded-lg border border-slate-200">
+    </div>
+
+    <form class="space-y-6" onsubmit="event.preventDefault();">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">Pick a day</label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <label class="border border-slate-300 rounded-lg p-3 text-center cursor-pointer hover:bg-slate-50 transition flex items-center justify-center space-x-2 has-[:checked]:border-slate-800 has-[:checked]:bg-slate-50">
+            <input type="radio" name="day" value="Mon" class="accent-slate-800">
+            <span class="text-slate-700 font-medium">Mon</span>
+          </label>
+          <label class="border border-slate-300 rounded-lg p-3 text-center cursor-pointer hover:bg-slate-50 transition flex items-center justify-center space-x-2 has-[:checked]:border-slate-800 has-[:checked]:bg-slate-50">
+            <input type="radio" name="day" value="Tue" class="accent-slate-800">
+            <span class="text-slate-700 font-medium">Tue</span>
+          </label>
+          <label class="border border-slate-300 rounded-lg p-3 text-center cursor-pointer hover:bg-slate-50 transition flex items-center justify-center space-x-2 has-[:checked]:border-slate-800 has-[:checked]:bg-slate-50">
+            <input type="radio" name="day" value="Wed" class="accent-slate-800">
+            <span class="text-slate-700 font-medium">Wed</span>
+          </label>
+          <label class="border border-slate-300 rounded-lg p-3 text-center cursor-pointer hover:bg-slate-50 transition flex items-center justify-center space-x-2 has-[:checked]:border-slate-800 has-[:checked]:bg-slate-50">
+            <input type="radio" name="day" value="Thu" class="accent-slate-800">
+            <span class="text-slate-700 font-medium">Thu</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="start-time" class="block text-sm font-medium text-slate-700 mb-1">start time</label>
+          <input type="text" id="start-time" placeholder="start time" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400">
+        </div>
+        <div>
+          <label for="players" class="block text-sm font-medium text-slate-700 mb-1">Players</label>
+          <input type="text" id="players" placeholder="Players" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400">
+        </div>
+      </div>
+
+      <div>
+        <label for="notes" class="block text-sm font-medium text-slate-700 mb-1">Notes</label>
+        <textarea id="notes" rows="3" placeholder="Notes" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400"></textarea>
+      </div>
+
+      <div class="text-slate-700 font-medium text-lg">
+        $18 per hour
+      </div>
+
+      <div>
+        <button type="submit" class="w-full bg-slate-900 text-white font-medium py-3 px-4 rounded-lg hover:bg-slate-800 transition shadow-sm">
+          Confirm booking
+        </button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

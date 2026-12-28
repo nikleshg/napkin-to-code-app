@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How can we help?</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    .font-handwriting {
+      font-family: 'Caveat', cursive, sans-serif;
+    }
+    /* Custom sketchy border simulation using border-radius curves */
+    .sketchy-box {
+      border: 2px solid #1e3a8a;
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen text-blue-900 font-handwriting text-2xl flex items-center justify-center p-6">
+
+  <div class="w-full max-w-4xl mx-auto space-y-10">
+
+    <!-- Header Section -->
+    <header class="text-center sm:text-left">
+      <h1 class="text-5xl font-bold tracking-wide">How can we help?</h1>
+    </header>
+
+    <!-- Search Bar Section -->
+    <div class="flex flex-col sm:flex-row items-center gap-4">
+      <div class="w-full sm:flex-grow">
+        <input 
+          type="text" 
+          placeholder="Describe the problem" 
+          class="w-full px-4 py-3 sketchy-box bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-blue-900/60"
+        >
+      </div>
+      <div>
+        <button class="px-8 py-3 sketchy-box bg-white hover:bg-blue-50 transition font-bold tracking-wider">
+          search
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Cards Section -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4">
+      
+      <!-- Billing -->
+      <div class="flex flex-col items-center space-y-3">
+        <div class="w-full aspect-square sketchy-box bg-white flex items-center justify-center p-2">
+          <img src="https://placehold.co/200x200" alt="Billing Image" class="w-full h-full object-cover">
+        </div>
+        <div class="w-full py-2 sketchy-box bg-white text-center font-bold">
+          Billing
+        </div>
+      </div>
+
+      <!-- Shipping -->
+      <div class="flex flex-col items-center space-y-3">
+        <div class="w-full aspect-square sketchy-box bg-white flex items-center justify-center p-2">
+          <img src="https://placehold.co/200x200" alt="Shipping Image" class="w-full h-full object-cover">
+        </div>
+        <div class="w-full py-2 sketchy-box bg-white text-center font-bold">
+          shipping
+        </div>
+      </div>
+
+      <!-- Returns -->
+      <div class="flex flex-col items-center space-y-3">
+        <div class="w-full aspect-square sketchy-box bg-white flex items-center justify-center p-2">
+          <img src="https://placehold.co/200x200" alt="Returns Image" class="w-full h-full object-cover">
+        </div>
+        <div class="w-full py-2 sketchy-box bg-white text-center font-bold">
+          Returns
+        </div>
+      </div>
+
+      <!-- Account -->
+      <div class="flex flex-col items-center space-y-3">
+        <div class="w-full aspect-square sketchy-box bg-white flex items-center justify-center p-2">
+          <img src="https://placehold.co/200x200" alt="Account Image" class="w-full h-full object-cover">
+        </div>
+        <div class="w-full py-2 sketchy-box bg-white text-center font-bold">
+          Account
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Still Stuck Section -->
+    <section class="space-y-6 pt-6">
+      
+      <h2 class="text-4xl font-bold">still stuck?</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        
+        <!-- Left Column: Order number & Call me back -->
+        <div class="space-y-6">
+          <div>
+            <input 
+              type="text" 
+              placeholder="Order number" 
+              class="w-full px-4 py-3 sketchy-box bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-blue-900/60"
+            >
+          </div>
+
+          <div class="flex items-center space-x-3">
+            <input 
+              type="checkbox" 
+              id="call-me-back" 
+              class="w-6 h-6 sketchy-box accent-blue-900 cursor-pointer"
+            >
+            <label for="call-me-back" class="cursor-pointer select-none">Call me back</label>
+          </div>
+        </div>
+
+        <!-- Right Column: What happened & Open ticket -->
+        <div class="space-y-4 flex flex-col items-end">
+          <textarea 
+            placeholder="What happened" 
+            rows="5" 
+            class="w-full p-4 sketchy-box bg-white focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-blue-900/60 resize-none"
+          ></textarea>
+          
+          <button class="px-8 py-3 sketchy-box bg-white hover:bg-blue-50 transition font-bold">
+            Open ticket
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</body>
+</html>

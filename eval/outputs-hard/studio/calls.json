@@ -1,0 +1,66 @@
+{
+  "m_login": {
+    "seconds": 3.6,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "m_feed": {
+    "seconds": 4.5,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "m_checkout": {
+    "seconds": 8.5,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "m_profile": {
+    "seconds": 4.4,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "m_booking": {
+    "seconds": 8.2,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "m_player": {
+    "seconds": 3.9,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "admin": {
+    "seconds": 10.7,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "shop": {
+    "seconds": 7.5,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "signup": {
+    "seconds": 8.7,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "blog": {
+    "seconds": 5.4,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "settings2": {
+    "seconds": 9.4,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "event": {
+    "seconds": 4.4,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "compare": {
+    "seconds": 4.0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "inbox": {
+    "seconds": 4.0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "recipe": {
+    "seconds": 4.5,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "support": {
+    "seconds": 6.5,
+    "model": "gemini-3.5-flash-lite"
+  }
+}

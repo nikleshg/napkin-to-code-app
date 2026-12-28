@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inbox Wireframe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white min-h-screen text-gray-800 p-6 md:p-10 font-sans">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-8">
+    
+    <!-- Left Sidebar -->
+    <div class="w-full md:w-64 flex flex-col gap-6 shrink-0">
+      <h1 class="text-3xl font-bold tracking-tight">Inbox</h1>
+      
+      <nav class="flex flex-col gap-4">
+        <button class="border-2 border-black rounded-lg px-6 py-2.5 text-left font-medium hover:bg-gray-50 active:bg-gray-100 transition-colors shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+          Compose
+        </button>
+        <button class="border-2 border-black rounded-lg px-6 py-2.5 text-left font-medium hover:bg-gray-50 active:bg-gray-100 transition-colors shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+          Sent
+        </button>
+        <button class="border-2 border-black rounded-lg px-6 py-2.5 text-left font-medium hover:bg-gray-50 active:bg-gray-100 transition-colors shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+          Drafts
+        </button>
+        <button class="border-2 border-black rounded-lg px-6 py-2.5 text-left font-medium hover:bg-gray-50 active:bg-gray-100 transition-colors shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+          Spam
+        </button>
+      </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col gap-6">
+      
+      <!-- Search Bar -->
+      <div class="w-full">
+        <input 
+          type="text" 
+          placeholder="Search mail" 
+          class="w-full border-2 border-black rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-black placeholder-gray-500 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+        />
+      </div>
+
+      <!-- Email List -->
+      <div class="flex flex-col gap-3">
+        <!-- Email 1 (Selected) -->
+        <div class="flex items-center justify-between p-3 border-2 border-black rounded-lg bg-gray-50 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-8 h-8 rounded-full border-2 border-black flex items-center justify-center shrink-0 bg-white">
+              <span class="text-xs">👤</span>
+            </div>
+            <span class="font-medium">Lunch Friday?</span>
+          </div>
+          <div class="flex items-center gap-6">
+            <div class="text-xs font-bold tracking-widest text-gray-700 hidden sm:block">WWWW</div>
+            <span class="text-sm font-medium">Mia</span>
+          </div>
+        </div>
+
+        <!-- Email 2 -->
+        <div class="flex items-center justify-between p-3 border-2 border-black rounded-lg hover:bg-gray-50 transition-colors cursor-pointer shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+          <div class="flex items-center gap-4">
+            <div class="w-8 h-8 rounded-full border-2 border-black flex items-center justify-center shrink-0 bg-white">
+              <span class="text-xs">👤</span>
+            </div>
+            <span class="font-medium">Invoice 88</span>
+          </div>
+          <span class="text-sm font-medium">Raj</span>
+        </div>
+
+        <!-- Email 3 -->
+        <div class="flex items-center justify-between p-3 border-2 border-black rounded-lg hover:bg-gray-50 transition-colors cursor-pointer shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+          <div class="flex items-center gap-4">
+            <div class="w-8 h-8 rounded-full border-2 border-black flex items-center justify-center shrink-0 bg-white">
+              <span class="text-xs">👤</span>
+            </div>
+            <span class="font-medium">Trip photos</span>
+          </div>
+          <span class="text-sm font-medium">Lou</span>
+        </div>
+      </div>
+
+      <!-- Email Reading / Reply View -->
+      <div class="border-2 border-black rounded-lg p-6 flex flex-col gap-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] mt-2">
+        <div class="flex flex-col gap-2">
+          <h2 class="text-2xl font-bold">Lunch Friday?</h2>
+          <p class="text-gray-700">Noon at the corner place?</p>
+        </div>
+
+        <div class="flex flex-col gap-4 pt-4">
+          <textarea 
+            rows="3" 
+            placeholder="Write a reply" 
+            class="w-full border-2 border-black rounded-lg p-3 outline-none focus:ring-2 focus:ring-black placeholder-gray-500 resize-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
+          ></textarea>
+          
+          <div class="flex justify-end">
+            <button class="border-2 border-black rounded-lg px-6 py-2 font-medium hover:bg-gray-50 active:bg-gray-100 transition-colors shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+              Send
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

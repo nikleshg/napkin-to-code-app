@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Finds</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Architects Daughter', cursive, sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 min-h-screen text-stone-800 antialiased flex flex-col items-center py-8 px-4">
+
+    <!-- Main Container matching the paper layout -->
+    <div class="w-full max-w-xl bg-white shadow-xl border-2 border-stone-200 rounded-lg p-6 sm:p-8 flex flex-col gap-6">
+
+        <!-- Header Section -->
+        <header class="flex items-center justify-between pb-2">
+            <button class="border-2 border-stone-800 px-4 py-1.5 rounded shadow-sm hover:bg-stone-100 transition focus:outline-none focus:ring-2 focus:ring-stone-400">
+                Menu
+            </button>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-wide">
+                Daily Finds
+            </h1>
+            <button class="border-2 border-stone-800 px-4 py-1.5 rounded shadow-sm hover:bg-stone-100 transition focus:outline-none focus:ring-2 focus:ring-stone-400">
+                New
+            </button>
+        </header>
+
+        <!-- Zigzag separator mimicking the sketch -->
+        <div class="w-full overflow-hidden leading-none select-none text-stone-800 opacity-80" aria-hidden="true">
+            <svg class="w-full h-3" viewBox="0 0 100 10" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M0 5 L5 0 L10 5 L15 0 L20 5 L25 0 L30 5 L35 0 L40 5 L45 0 L50 5 L55 0 L60 5 L65 0 L70 5 L75 0 L80 5 L85 0 L90 5 L95 0 L100 5" />
+            </svg>
+        </div>
+
+        <!-- Feed / List of items -->
+        <main class="flex flex-col gap-8">
+
+            <!-- Card 1: Clay mug -->
+            <article class="border-2 border-stone-800 rounded-md p-4 bg-white shadow-md flex flex-col gap-4">
+                <div class="w-full aspect-[16/9] bg-stone-100 border-2 border-stone-800 relative overflow-hidden flex items-center justify-center">
+                    <img src="https://placehold.co/600x337?text=Image" alt="Clay mug placeholder" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-end justify-between">
+                    <div class="flex flex-col">
+                        <h2 class="text-xl sm:text-2xl font-bold leading-tight">Clay mug</h2>
+                        <span class="text-stone-600 text-sm sm:text-base">Posted by Ava</span>
+                    </div>
+                    <button class="border-2 border-stone-800 px-5 py-1.5 rounded shadow-sm hover:bg-stone-100 transition focus:outline-none focus:ring-2 focus:ring-stone-400">
+                        Save
+                    </button>
+                </div>
+            </article>
+
+            <!-- Card 2: Oak stool -->
+            <article class="border-2 border-stone-800 rounded-md p-4 bg-white shadow-md flex flex-col gap-4">
+                <div class="w-full aspect-[16/9] bg-stone-100 border-2 border-stone-800 relative overflow-hidden flex items-center justify-center">
+                    <img src="https://placehold.co/600x337?text=Image" alt="Oak stool placeholder" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-end justify-between">
+                    <div class="flex flex-col">
+                        <h2 class="text-xl sm:text-2xl font-bold leading-tight">Oak stool</h2>
+                        <span class="text-stone-600 text-sm sm:text-base">Posted by Ben</span>
+                    </div>
+                    <button class="border-2 border-stone-800 px-5 py-1.5 rounded shadow-sm hover:bg-stone-100 transition focus:outline-none focus:ring-2 focus:ring-stone-400">
+                        Keep
+                    </button>
+                </div>
+            </article>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

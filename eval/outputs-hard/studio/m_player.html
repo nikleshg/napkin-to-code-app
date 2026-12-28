@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Night Drive - Music Player</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
+        .hand-font {
+            font-family: 'Caveat', cursive;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Main Container -->
+    <div class="bg-white border-2 border-dashed border-gray-400 p-6 sm:p-10 rounded-xl shadow-xl w-full max-w-md relative flex flex-col gap-6 hand-font">
+
+        <!-- Close Button (Top Right) -->
+        <div class="flex justify-end">
+            <button class="border-2 border-black px-4 py-1 rounded-md text-2xl hover:bg-black hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-black">
+                Close
+            </button>
+        </div>
+
+        <!-- Album Art Placeholder -->
+        <div class="w-full aspect-square border-2 border-black relative overflow-hidden flex items-center justify-center">
+            <img src="https://placehold.co/400x400" alt="Album Art Placeholder" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Track Info -->
+        <div class="flex flex-col gap-1">
+            <h1 class="text-4xl font-bold tracking-wide">Night Drive</h1>
+            <h2 class="text-2xl text-gray-700">The LANTERNS</h2>
+        </div>
+
+        <!-- Audio Waveform / Progress Line -->
+        <div class="w-full flex items-center">
+            <svg class="w-full h-8 text-black" viewBox="0 0 100 20" fill="none" stroke="currentColor" stroke-width="2" preserveAspectRatio="none">
+                <path d="M0 10 Q 5 0, 10 10 T 20 10 T 30 10 T 40 10 T 50 10 T 60 10 T 70 10 T 80 10 T 90 10 T 100 10" />
+            </svg>
+        </div>
+
+        <!-- Playback Controls (Prev, Play, Next) -->
+        <div class="grid grid-cols-3 gap-3">
+            <button class="border-2 border-black py-2 text-2xl rounded-lg hover:bg-black hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-black">
+                Prev
+            </button>
+            <button class="border-2 border-black py-2 text-2xl rounded-lg hover:bg-black hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-black">
+                Play
+            </button>
+            <button class="border-2 border-black py-2 text-2xl rounded-lg hover:bg-black hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-black">
+                Next
+            </button>
+        </div>
+
+        <!-- Secondary Controls (Shuffle, Repeat) -->
+        <div class="grid grid-cols-2 gap-3">
+            <button class="border-2 border-black py-2 text-2xl rounded-lg hover:bg-black hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-black">
+                Shuffle
+            </button>
+            <button class="border-2 border-black py-2 text-2xl rounded-lg hover:bg-black hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-black">
+                Repeat
+            </button>
+        </div>
+
+        <!-- Up Next -->
+        <div class="text-2xl text-gray-800 pt-2">
+            Up Next: Harbor Lights
+        </div>
+
+    </div>
+
+</body>
+</html>

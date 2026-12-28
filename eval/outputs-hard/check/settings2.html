@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preferences</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .font-sketch {
+            font-family: 'Caveat', cursive;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-4xl p-6 sm:p-10 rounded-xl shadow-lg border border-gray-200 text-blue-900 font-sketch text-2xl relative">
+        
+        <!-- Top right squiggly line icon -->
+        <div class="absolute top-8 right-8 text-blue-600 flex space-x-1">
+            <svg class="w-12 h-6" viewBox="0 0 40 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 15 L10 5 L18 15 L26 5 L34 15 L38 10"></path>
+            </svg>
+        </div>
+
+        <!-- Header -->
+        <h1 class="text-4xl font-bold mb-6">Preferences</h1>
+
+        <!-- Tabs -->
+        <div class="flex space-x-2 mb-8 border-b border-dashed border-gray-300 pb-4">
+            <button class="px-6 py-2 border-2 border-blue-900 rounded-lg bg-blue-50 font-bold shadow-sm transition hover:bg-blue-100 focus:outline-none">General</button>
+            <button class="px-6 py-2 border-2 border-blue-900 rounded-lg hover:bg-blue-50 transition focus:outline-none">Alerts</button>
+            <button class="px-6 py-2 border-2 border-blue-900 rounded-lg hover:bg-blue-50 transition focus:outline-none">Security</button>
+        </div>
+
+        <!-- Main Form Container -->
+        <form class="space-y-8" onsubmit="event.preventDefault();">
+            
+            <!-- Notifications Section -->
+            <div class="border-2 border-blue-900 rounded-xl p-6 bg-white shadow-sm">
+                <h2 class="text-3xl font-bold mb-6">Notifications</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="checkbox" class="w-6 h-6 border-2 border-blue-900 rounded text-blue-900 focus:ring-blue-900">
+                        <span class="text-2xl group-hover:text-blue-600">New messages</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="checkbox" class="w-6 h-6 border-2 border-blue-900 rounded text-blue-900 focus:ring-blue-900">
+                        <span class="text-2xl group-hover:text-blue-600">Product news</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="checkbox" class="w-6 h-6 border-2 border-blue-900 rounded text-blue-900 focus:ring-blue-900">
+                        <span class="text-2xl group-hover:text-blue-600">Weekly summary</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="checkbox" class="w-6 h-6 border-2 border-blue-900 rounded text-blue-900 focus:ring-blue-900">
+                        <span class="text-2xl group-hover:text-blue-600">Security alerts</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Settings Inputs Section -->
+            <div class="border-2 border-blue-900 rounded-xl p-6 bg-white shadow-sm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block mb-2 text-2xl font-semibold">Time zone</label>
+                        <input type="text" class="w-full border-2 border-blue-900 rounded-lg px-4 py-2 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-2xl font-semibold">Language</label>
+                        <input type="text" class="w-full border-2 border-blue-900 rounded-lg px-4 py-2 bg-transparent focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="flex justify-end space-x-4 pt-2">
+                <button type="button" class="px-8 py-2 border-2 border-blue-900 rounded-lg hover:bg-gray-50 transition shadow-sm font-bold focus:outline-none">Discard</button>
+                <button type="submit" class="px-8 py-2 border-2 border-blue-900 rounded-lg bg-blue-900 text-white hover:bg-blue-800 transition shadow-sm font-bold focus:outline-none">Apply</button>
+            </div>
+
+        </form>
+    </div>
+</body>
+</html>
