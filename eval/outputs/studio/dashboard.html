@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Overview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+  <style>
+    .font-sketch {
+      font-family: 'Architects Daughter', cursive, sans-serif;
+    }
+    /* Hand-drawn button border effect */
+    .sketch-border {
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+      border: 2px solid #1f2937;
+    }
+  </style>
+</head>
+<body class="bg-[#fcfbf9] text-gray-800 font-sketch min-h-screen p-6 sm:p-12">
+  <main class="max-w-4xl mx-auto space-y-12">
+    
+    <!-- Top Section: Store overview & Export button -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <h1 class="text-4xl sm:text-5xl tracking-wide font-bold">Store overview</h1>
+      <div>
+        <button type="button" class="sketch-border px-6 py-2 text-xl hover:bg-gray-100 active:scale-95 transition cursor-pointer select-none">
+          Export
+        </button>
+      </div>
+    </header>
+
+    <!-- Metrics Row -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
+      <div class="text-2xl sm:text-3xl">
+        Sales 128
+      </div>
+      <div class="text-2xl sm:text-3xl">
+        Visitors 940
+      </div>
+      <div class="text-2xl sm:text-3xl">
+        Returns 3
+      </div>
+    </section>
+
+    <!-- Recent Orders Section -->
+    <section class="space-y-6 pt-6">
+      <h2 class="text-3xl sm:text-4xl tracking-wide font-bold">Recent orders</h2>
+      <div class="space-y-4 text-xl sm:text-2xl">
+        <div>Order 1001</div>
+        <div>Order 1002</div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us Wireframe</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Indie Flower for the sketchy handwritten look -->
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sketch: ['"Indie Flower"', 'cursive'],
+          },
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-[#fcfbf9] text-neutral-800 font-sketch min-h-screen flex items-center justify-center p-6">
+
+  <div class="w-full max-w-2xl bg-[#fcfbf9] p-4 sm:p-8">
+    
+    <!-- Title -->
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-wide mb-8">Contact us</h1>
+
+    <form class="space-y-6" onsubmit="event.preventDefault();">
+      
+      <!-- Name & Email Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Name Input -->
+        <div class="relative">
+          <input 
+            type="text" 
+            placeholder="Your name" 
+            class="w-full bg-transparent px-4 py-3 text-lg outline-none placeholder:text-neutral-700 border-2 border-neutral-900 rounded-[255px_15px_225px_15px/15px_225px_15px_255px]"
+          >
+        </div>
+
+        <!-- Email Input -->
+        <div class="relative">
+          <input 
+            type="email" 
+            placeholder="Email" 
+            class="w-full bg-transparent px-4 py-3 text-lg outline-none placeholder:text-neutral-700 border-2 border-neutral-900 rounded-[245px_25px_215px_15px/25px_205px_25px_235px]"
+          >
+        </div>
+
+      </div>
+
+      <!-- Message Textarea -->
+      <div class="relative">
+        <textarea 
+          rows="6" 
+          placeholder="Message" 
+          class="w-full bg-transparent px-4 py-3 text-lg outline-none placeholder:text-neutral-700 resize-none border-2 border-neutral-900 rounded-[255px_15px_225px_15px/15px_225px_15px_255px]"
+        ></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="flex justify-end">
+        <button 
+          type="submit" 
+          class="px-10 py-2 text-xl font-bold bg-transparent border-2 border-neutral-900 rounded-[235px_25px_255px_15px/15px_235px_25px_255px] hover:bg-neutral-900 hover:text-white transition-colors cursor-pointer"
+        >
+          Send
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</body>
+</html>

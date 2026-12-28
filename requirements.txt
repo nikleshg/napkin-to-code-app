@@ -1,8 +1,6 @@
-streamlit
-fastapi
-uvicorn
-python-multipart
-requests
-google-genai
-python-dotenv
-pillow
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
+python-dotenv>=1.0
+pillow>=10
+google-genai>=1.0

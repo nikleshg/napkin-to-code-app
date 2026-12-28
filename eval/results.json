@@ -1,0 +1,588 @@
+{
+  "original": {
+    "sketches": 16,
+    "checks_passed": 294,
+    "checks_total": 300,
+    "accuracy": 0.98,
+    "perfect_pages": 13,
+    "text": {
+      "passed": 91,
+      "total": 91
+    },
+    "controls": {
+      "passed": 44,
+      "total": 50
+    },
+    "layout": {
+      "passed": 159,
+      "total": 159
+    },
+    "pages": {
+      "article": {
+        "score": 1.0,
+        "passed": 12,
+        "total": 12,
+        "text": {
+          "passed": 4,
+          "total": 4
+        },
+        "controls": {
+          "passed": 2,
+          "total": 2
+        },
+        "layout": {
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "booking": {
+        "score": 1.0,
+        "passed": 25,
+        "total": 25,
+        "text": {
+          "passed": 6,
+          "total": 6
+        },
+        "controls": {
+          "passed": 4,
+          "total": 4
+        },
+        "layout": {
+          "passed": 15,
+          "total": 15
+        }
+      },
+      "checkout": {
+        "score": 0.8636363636363636,
+        "passed": 19,
+        "total": 22,
+        "text": {
+          "passed": 7,
+          "total": 7
+        },
+        "controls": {
+          "passed": 1,
+          "total": 4
+        },
+        "layout": {
+          "passed": 11,
+          "total": 11
+        }
+      },
+      "contact": {
+        "score": 1.0,
+        "passed": 16,
+        "total": 16,
+        "text": {
+          "passed": 5,
+          "total": 5
+        },
+        "controls": {
+          "passed": 4,
+          "total": 4
+        },
+        "layout": {
+          "passed": 7,
+          "total": 7
+        }
+      },
+      "dashboard": {
+        "score": 1.0,
+        "passed": 25,
+        "total": 25,
+        "text": {
+          "passed": 8,
+          "total": 8
+        },
+        "controls": {
+          "passed": 1,
+          "total": 1
+        },
+        "layout": {
+          "passed": 16,
+          "total": 16
+        }
+      },
+      "gallery": {
+        "score": 1.0,
+        "passed": 16,
+        "total": 16,
+        "text": {
+          "passed": 5,
+          "total": 5
+        },
+        "controls": {
+          "passed": 4,
+          "total": 4
+        },
+        "layout": {
+          "passed": 7,
+          "total": 7
+        }
+      },
+      "landing": {
+        "score": 1.0,
+        "passed": 19,
+        "total": 19,
+        "text": {
+          "passed": 6,
+          "total": 6
+        },
+        "controls": {
+          "passed": 4,
+          "total": 4
+        },
+        "layout": {
+          "passed": 9,
+          "total": 9
+        }
+      },
+      "newsletter": {
+        "score": 1.0,
+        "passed": 13,
+        "total": 13,
+        "text": {
+          "passed": 4,
+          "total": 4
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "notfound": {
+        "score": 1.0,
+        "passed": 11,
+        "total": 11,
+        "text": {
+          "passed": 4,
+          "total": 4
+        },
+        "controls": {
+          "passed": 1,
+          "total": 1
+        },
+        "layout": {
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "pricing": {
+        "score": 1.0,
+        "passed": 34,
+        "total": 34,
+        "text": {
+          "passed": 10,
+          "total": 10
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 21,
+          "total": 21
+        }
+      },
+      "product": {
+        "score": 1.0,
+        "passed": 18,
+        "total": 18,
+        "text": {
+          "passed": 5,
+          "total": 5
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "profile": {
+        "score": 1.0,
+        "passed": 12,
+        "total": 12,
+        "text": {
+          "passed": 4,
+          "total": 4
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "search": {
+        "score": 1.0,
+        "passed": 10,
+        "total": 10,
+        "text": {
+          "passed": 4,
+          "total": 4
+        },
+        "controls": {
+          "passed": 2,
+          "total": 2
+        },
+        "layout": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "settings": {
+        "score": 0.9130434782608695,
+        "passed": 21,
+        "total": 23,
+        "text": {
+          "passed": 7,
+          "total": 7
+        },
+        "controls": {
+          "passed": 4,
+          "total": 6
+        },
+        "layout": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "signin": {
+        "score": 1.0,
+        "passed": 18,
+        "total": 18,
+        "text": {
+          "passed": 5,
+          "total": 5
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "todo": {
+        "score": 0.9615384615384616,
+        "passed": 25,
+        "total": 26,
+        "text": {
+          "passed": 7,
+          "total": 7
+        },
+        "controls": {
+          "passed": 2,
+          "total": 3
+        },
+        "layout": {
+          "passed": 16,
+          "total": 16
+        }
+      }
+    }
+  },
+  "studio": {
+    "sketches": 16,
+    "checks_passed": 300,
+    "checks_total": 300,
+    "accuracy": 1.0,
+    "perfect_pages": 16,
+    "text": {
+      "passed": 91,
+      "total": 91
+    },
+    "controls": {
+      "passed": 50,
+      "total": 50
+    },
+    "layout": {
+      "passed": 159,
+      "total": 159
+    },
+    "pages": {
+      "article": {
+        "score": 1.0,
+        "passed": 12,
+        "total": 12,
+        "text": {
+          "passed": 4,
+          "total": 4
+        },
+        "controls": {
+          "passed": 2,
+          "total": 2
+        },
+        "layout": {
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "booking": {
+        "score": 1.0,
+        "passed": 25,
+        "total": 25,
+        "text": {
+          "passed": 6,
+          "total": 6
+        },
+        "controls": {
+          "passed": 4,
+          "total": 4
+        },
+        "layout": {
+          "passed": 15,
+          "total": 15
+        }
+      },
+      "checkout": {
+        "score": 1.0,
+        "passed": 22,
+        "total": 22,
+        "text": {
+          "passed": 7,
+          "total": 7
+        },
+        "controls": {
+          "passed": 4,
+          "total": 4
+        },
+        "layout": {
+          "passed": 11,
+          "total": 11
+        }
+      },
+      "contact": {
+        "score": 1.0,
+        "passed": 16,
+        "total": 16,
+        "text": {
+          "passed": 5,
+          "total": 5
+        },
+        "controls": {
+          "passed": 4,
+          "total": 4
+        },
+        "layout": {
+          "passed": 7,
+          "total": 7
+        }
+      },
+      "dashboard": {
+        "score": 1.0,
+        "passed": 25,
+        "total": 25,
+        "text": {
+          "passed": 8,
+          "total": 8
+        },
+        "controls": {
+          "passed": 1,
+          "total": 1
+        },
+        "layout": {
+          "passed": 16,
+          "total": 16
+        }
+      },
+      "gallery": {
+        "score": 1.0,
+        "passed": 16,
+        "total": 16,
+        "text": {
+          "passed": 5,
+          "total": 5
+        },
+        "controls": {
+          "passed": 4,
+          "total": 4
+        },
+        "layout": {
+          "passed": 7,
+          "total": 7
+        }
+      },
+      "landing": {
+        "score": 1.0,
+        "passed": 19,
+        "total": 19,
+        "text": {
+          "passed": 6,
+          "total": 6
+        },
+        "controls": {
+          "passed": 4,
+          "total": 4
+        },
+        "layout": {
+          "passed": 9,
+          "total": 9
+        }
+      },
+      "newsletter": {
+        "score": 1.0,
+        "passed": 13,
+        "total": 13,
+        "text": {
+          "passed": 4,
+          "total": 4
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "notfound": {
+        "score": 1.0,
+        "passed": 11,
+        "total": 11,
+        "text": {
+          "passed": 4,
+          "total": 4
+        },
+        "controls": {
+          "passed": 1,
+          "total": 1
+        },
+        "layout": {
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "pricing": {
+        "score": 1.0,
+        "passed": 34,
+        "total": 34,
+        "text": {
+          "passed": 10,
+          "total": 10
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 21,
+          "total": 21
+        }
+      },
+      "product": {
+        "score": 1.0,
+        "passed": 18,
+        "total": 18,
+        "text": {
+          "passed": 5,
+          "total": 5
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "profile": {
+        "score": 1.0,
+        "passed": 12,
+        "total": 12,
+        "text": {
+          "passed": 4,
+          "total": 4
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 5,
+          "total": 5
+        }
+      },
+      "search": {
+        "score": 1.0,
+        "passed": 10,
+        "total": 10,
+        "text": {
+          "passed": 4,
+          "total": 4
+        },
+        "controls": {
+          "passed": 2,
+          "total": 2
+        },
+        "layout": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "settings": {
+        "score": 1.0,
+        "passed": 23,
+        "total": 23,
+        "text": {
+          "passed": 7,
+          "total": 7
+        },
+        "controls": {
+          "passed": 6,
+          "total": 6
+        },
+        "layout": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "signin": {
+        "score": 1.0,
+        "passed": 18,
+        "total": 18,
+        "text": {
+          "passed": 5,
+          "total": 5
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 10,
+          "total": 10
+        }
+      },
+      "todo": {
+        "score": 1.0,
+        "passed": 26,
+        "total": 26,
+        "text": {
+          "passed": 7,
+          "total": 7
+        },
+        "controls": {
+          "passed": 3,
+          "total": 3
+        },
+        "layout": {
+          "passed": 16,
+          "total": 16
+        }
+      }
+    }
+  }
+}

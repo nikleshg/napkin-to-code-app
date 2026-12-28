@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+  <style>
+    .font-sketch {
+      font-family: 'Architects Daughter', cursive, sans-serif;
+    }
+    .sketch-border {
+      border: 2px solid #2d2d2d;
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+    }
+  </style>
+</head>
+<body class="bg-[#fbf9f5] text-[#2d2d2d] min-h-screen flex items-center justify-center p-6 font-sketch">
+
+  <main class="w-full max-w-3xl">
+    <h1 class="text-4xl sm:text-5xl font-bold mb-8 tracking-wide">Contact us</h1>
+
+    <form class="space-y-6" onsubmit="event.preventDefault();">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label for="name" class="sr-only">Your name</label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            placeholder="Your name" 
+            class="w-full bg-transparent p-4 outline-none transition duration-200 focus:ring-2 focus:ring-[#2d2d2d]/2k placeholder-[#2d2d2d] text-lg sketch-border"
+          >
+        </div>
+
+        <div>
+          <label for="email" class="sr-only">Email</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="Email" 
+            class="w-full bg-transparent p-4 outline-none transition duration-200 focus:ring-2 focus:ring-[#2d2d2d]/20 placeholder-[#2d2d2d] text-lg sketch-border"
+          >
+        </div>
+      </div>
+
+      <div>
+        <label for="message" class="sr-only">Message</label>
+        <textarea 
+          id="message" 
+          name="message" 
+          rows="6" 
+          placeholder="Message" 
+          class="w-full bg-transparent p-4 outline-none transition duration-200 focus:ring-2 focus:ring-[#2d2d2d]/20 placeholder-[#2d2d2d] text-lg resize-y sketch-border"
+        ></textarea>
+      </div>
+
+      <div class="flex justify-end">
+        <button 
+          type="submit" 
+          class="px-8 py-3 bg-transparent text-[#2d2d2d] text-lg hover:bg-[#2d2d2d]/5 active:bg-[#2d2d2d]/10 transition duration-200 cursor-pointer sketch-border"
+        >
+          Send
+        </button>
+      </div>
+    </form>
+  </main>
+
+</body>
+</html>

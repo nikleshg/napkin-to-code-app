@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jordan Lee - Profile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Architects Daughter', cursive, sans-serif;
+    }
+    /* Custom utility to mimic rough hand-drawn borders */
+    .rough-border {
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+    }
+  </style>
+</head>
+<body class="bg-[#fcfbf9] text-stone-800 min-h-screen flex items-center justify-center p-6">
+
+  <main class="flex flex-col items-center text-center max-w-sm w-full mx-auto">
+    <!-- Profile Image Placeholder -->
+    <div class="w-48 h-48 border-2 border-stone-800 rough-border overflow-hidden bg-white p-1 mb-6 shadow-sm">
+      <img src="https://placehold.co/400x400" alt="Profile avatar placeholder" class="w-full h-full object-cover">
+    </div>
+
+    <!-- Name -->
+    <h1 class="text-3xl font-bold tracking-wide mb-1 text-stone-900">
+      Jordan Lee
+    </h1>
+
+    <!-- Title -->
+    <p class="text-lg text-stone-600 mb-8">
+      Product designer
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-row items-center justify-center gap-4 w-full">
+      <button type="button" class="px-6 py-2 border-2 border-stone-800 rough-border hover:bg-stone-800 hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-stone-500 font-medium">
+        Follow
+      </button>
+      <button type="button" class="px-6 py-2 border-2 border-stone-800 rough-border hover:bg-stone-800 hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-stone-500 font-medium">
+        Message
+      </button>
+    </div>
+  </main>
+
+</body>
+</html>

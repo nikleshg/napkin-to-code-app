@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing Plans</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Including Caveat font to mimic the hand-drawn sketchy style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    .font-sketch {
+      font-family: 'Caveat', cursive;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF9F5] text-[#222222] min-h-screen flex items-center justify-center p-6 font-sketch">
+
+  <div class="w-full max-w-5xl mx-auto">
+    
+    <!-- Title -->
+    <h1 class="text-5xl md:text-6xl text-center mb-16 font-bold tracking-wide">
+      Choose a plan
+    </h1>
+
+    <!-- Pricing Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+      
+      <!-- Free Plan -->
+      <div class="flex flex-col items-center justify-between space-y-8">
+        <div class="space-y-4">
+          <h2 class="text-4xl font-bold">Free</h2>
+          <p class="text-3xl">$0 a month</p>
+        </div>
+        <button class="px-8 py-2 text-2xl border-2 border-dashed border-black rounded-[255px_15px_225px_15px/15px_225px_15px_255px] hover:bg-black hover:text-white transition-colors">
+          Start
+        </button>
+      </div>
+
+      <!-- Pro Plan -->
+      <div class="flex flex-col items-center justify-between space-y-8">
+        <div class="space-y-4">
+          <h2 class="text-4xl font-bold">Pro</h2>
+          <p class="text-3xl">$9 a month</p>
+        </div>
+        <button class="px-8 py-2 text-2xl border-2 border-dashed border-black rounded-[255px_15px_225px_15px/15px_225px_15px_255px] hover:bg-black hover:text-white transition-colors">
+          Upgrade
+        </button>
+      </div>
+
+      <!-- Team Plan -->
+      <div class="flex flex-col items-center justify-between space-y-8">
+        <div class="space-y-4">
+          <h2 class="text-4xl font-bold">Team</h2>
+          <p class="text-3xl">$29 a month</p>
+        </div>
+        <button class="px-8 py-2 text-2xl border-2 border-dashed border-black rounded-[255px_15px_225px_15px/15px_225px_15px_255px] hover:bg-black hover:text-white transition-colors">
+          Contact sales
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

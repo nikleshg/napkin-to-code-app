@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Wireframe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    .font-sketch {
+      font-family: 'Caveat', cursive;
+    }
+  </style>
+</head>
+<body class="bg-[#FBFBFA] min-h-screen flex items-center justify-center font-sketch text-[#1a1a1a]">
+
+  <div class="flex flex-col items-center justify-center p-8 max-w-sm w-full">
+
+    <!-- Avatar Placeholder -->
+    <div class="w-40 h-40 border-2 border-black relative mb-6 flex items-center justify-center"
+         style="border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;">
+      <!-- Diagonal Cross Lines -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="0" y1="0" x2="100%" y2="100%" stroke="black" stroke-width="2" stroke-linecap="round" />
+        <line x1="100%" y1="0" x2="0" y2="100%" stroke="black" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <!-- User Name -->
+    <h1 class="text-4xl tracking-wide mb-1">Jordan Lee</h1>
+
+    <!-- User Role -->
+    <p class="text-2xl mb-8">Product designer</p>
+
+    <!-- Action Buttons -->
+    <div class="flex gap-4 w-full justify-center">
+      <!-- Follow Button -->
+      <button class="border-2 border-black px-8 py-2 text-2xl tracking-wide hover:bg-black hover:text-white transition-colors duration-150"
+              style="border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;">
+        Follow
+      </button>
+
+      <!-- Message Button -->
+      <button class="border-2 border-black px-6 py-2 text-2xl tracking-wide hover:bg-black hover:text-white transition-colors duration-150"
+              style="border-radius: 15px 255px 15px 255px/255px 15px 255px 15px;">
+        Message
+      </button>
+    </div>
+
+  </div>
+
+</body>
+</html>

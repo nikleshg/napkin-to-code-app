@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Table</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+  <style>
+    .font-sketch {
+      font-family: 'Architects Daughter', cursive;
+    }
+    /* Custom rough/hand-drawn borders approximation using SVG/Border tricks */
+    .sketch-box {
+      border: 2px solid #222;
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+    }
+  </style>
+</head>
+<body class="bg-[#fcfbf9] text-neutral-800 font-sketch min-h-screen flex flex-col items-center justify-center p-6">
+
+  <main class="w-full max-w-xl flex flex-col items-center">
+    
+    <!-- Title -->
+    <h1 class="text-4xl md:text-5xl font-bold tracking-wide mb-12">
+      Book a table
+    </h1>
+
+    <!-- Form -->
+    <form class="w-full flex flex-col gap-6" onsubmit="event.preventDefault();">
+      
+      <!-- Date & Time Row -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- Date Input -->
+        <div class="relative">
+          <input 
+            type="text" 
+            placeholder="Date" 
+            class="w-full bg-transparent px-4 py-3 sketch-box outline-none placeholder:text-neutral-800 text-lg cursor-pointer"
+            onfocus="(this.type='date')" 
+            onblur="(this.type='text')"
+          >
+        </div>
+
+        <!-- Time Input -->
+        <div class="relative">
+          <input 
+            type="text" 
+            placeholder="Time" 
+            class="w-full bg-transparent px-4 py-3 sketch-box outline-none placeholder:text-neutral-800 text-lg cursor-pointer"
+            onfocus="(this.type='time')" 
+            onblur="(this.type='text')"
+          >
+        </div>
+
+      </div>
+
+      <!-- Guests Input -->
+      <div class="w-full">
+        <input 
+          type="number" 
+          min="1" 
+          placeholder="Guests" 
+          class="w-full bg-transparent px-4 py-3 sketch-box outline-none placeholder:text-neutral-800 text-lg"
+        >
+      </div>
+
+      <!-- Reserve Button -->
+      <div class="flex justify-center mt-2">
+        <button 
+          type="submit" 
+          class="px-12 py-2 sketch-box text-xl bg-transparent hover:bg-neutral-900 hover:text-[#fcfbf9] transition-colors cursor-pointer"
+        >
+          Reserve
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Footer Text -->
+    <p class="mt-10 text-xl tracking-wide">
+      Open every day
+    </p>
+
+  </main>
+
+</body>
+</html>

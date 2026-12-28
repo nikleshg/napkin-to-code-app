@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Overview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Including Caveat font to closely match the sketchy wireframe style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    .font-sketch {
+      font-family: 'Caveat', cursive, sans-serif;
+    }
+    /* Simple sketchy border effect using SVG-like feel or rounded paths */
+    .sketchy-border {
+      border: 2px solid #1f2937;
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+    }
+  </style>
+</head>
+<body class="bg-[#fcfbf9] text-gray-800 font-sketch min-h-screen p-8 md:p-12">
+  <div class="max-w-4xl mx-auto">
+    
+    <!-- Header Section -->
+    <header class="flex items-center justify-between mb-12">
+      <h1 class="text-4xl md:text-5xl tracking-wide">Store overview</h1>
+      <button class="sketchy-border px-6 py-2 text-2xl hover:bg-gray-100 transition-colors cursor-pointer">
+        Export
+      </button>
+    </header>
+
+    <!-- Metrics Section -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <div class="text-2xl md:text-3xl">
+        Sales <span class="ml-2 font-normal">128</span>
+      </div>
+      <div class="text-2xl md:text-3xl">
+        Visitors <span class="ml-2 font-normal">940</span>
+      </div>
+      <div class="text-2xl md:text-3xl">
+        Returns <span class="ml-2 font-normal">3</span>
+      </div>
+    </section>
+
+    <!-- Recent Orders Section -->
+    <section>
+      <h2 class="text-3xl md:text-4xl mb-6">Recent orders</h2>
+      <div class="space-y-4">
+        <div class="text-2xl">
+          Order 1001
+        </div>
+        <div class="text-2xl">
+          Order 1002
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

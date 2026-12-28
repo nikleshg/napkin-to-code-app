@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Napkin-to-Code</title>
+  <meta name="description" content="Draw a wireframe or photograph one, and get a working web page back.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232b44d6'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Napkin-to-Code</h1>
+      <p>Draw a wireframe, or photograph one. Get a working web page back.</p>
+    </div>
+    <button type="button" id="key-button" hidden>Add Gemini key</button>
+    <a href="https://github.com/nikleshg/napkin-to-code-app">GitHub</a>
+  </header>
+
+  <nav class="examples" aria-label="Examples">
+    <span>Examples, no key needed:</span>
+    <ul id="examples"></ul>
+  </nav>
+
+  <main>
+    <section class="pane" aria-label="Sketch">
+      <div class="bar">
+        <div class="tabs" role="group" aria-label="Sketch source">
+          <button type="button" data-source="draw" aria-pressed="true">Draw</button>
+          <button type="button" data-source="photo" aria-pressed="false">Photo</button>
+        </div>
+        <div class="tools" id="draw-tools">
+          <button type="button" data-tool="pen" aria-pressed="true">Pen</button>
+          <button type="button" data-tool="box" aria-pressed="false">Box</button>
+          <button type="button" data-tool="image" aria-pressed="false">Image</button>
+          <button type="button" data-tool="erase" aria-pressed="false">Erase</button>
+          <button type="button" id="undo">Undo</button>
+          <button type="button" id="clear">Clear</button>
+        </div>
+      </div>
+      <div class="surface" id="surface">
+        <canvas id="pad" width="1200" height="900" aria-label="Drawing area"></canvas>
+        <div id="photo" hidden>
+          <img id="photo-image" alt="Your sketch" hidden>
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept="image/*">
+            <span>Choose a photo, drop it here or paste it</span>
+          </label>
+        </div>
+      </div>
+      <button type="button" class="primary" id="generate" disabled>Build page</button>
+    </section>
+
+    <section class="pane" aria-label="Page">
+      <div class="bar">
+        <div class="tabs" role="group" aria-label="View">
+          <button type="button" data-view="preview" aria-pressed="true">Preview</button>
+          <button type="button" data-view="code" aria-pressed="false">Code</button>
+        </div>
+        <div class="tools" role="group" aria-label="Preview width">
+          <button type="button" data-width="390" aria-pressed="false">Phone</button>
+          <button type="button" data-width="820" aria-pressed="false">Tablet</button>
+          <button type="button" data-width="1200" aria-pressed="true">Desktop</button>
+          <button type="button" id="copy" disabled>Copy</button>
+          <button type="button" id="download" disabled>Download</button>
+        </div>
+      </div>
+      <div class="surface" id="output">
+        <p class="placeholder" id="placeholder">Your page appears here.</p>
+        <div class="frame" id="frame" hidden>
+          <iframe id="preview" title="Generated page preview" sandbox="allow-scripts"></iframe>
+        </div>
+        <pre id="code" tabindex="0" hidden></pre>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <form id="refine">
+        <label class="visually-hidden" for="instruction">Describe a change</label>
+        <input id="instruction" placeholder="Change something, e.g. make the button green" disabled maxlength="1000">
+        <button type="submit" disabled>Apply</button>
+      </form>
+      <ol class="versions" id="versions" aria-label="Versions"></ol>
+    </section>
+  </main>
+
+  <dialog id="key-dialog">
+    <form method="dialog">
+      <h2>Use your own Gemini key</h2>
+      <p>This hosted demo has no server. Your sketch goes straight from your browser to Google with your key. The key is kept in this tab only and forgotten when you close it.</p>
+      <p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a key from Google AI Studio</a></p>
+      <label for="key">API key</label>
+      <input id="key" type="password" autocomplete="off">
+      <div class="actions">
+        <button value="cancel">Cancel</button>
+        <button value="save" class="primary">Use this key</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

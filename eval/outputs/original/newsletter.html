@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font to mimic hand-drawn style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Architects Daughter', cursive;
+    }
+  </style>
+</head>
+<body class="bg-[#fcfbf9] text-gray-900 min-h-screen flex items-center justify-center p-8">
+
+  <div class="max-w-4xl w-full flex flex-col md:flex-row items-center gap-12">
+    
+    <!-- Image/Illustration placeholder with X -->
+    <div class="w-72 h-72 sm:w-80 sm:h-80 border-2 border-gray-900 relative flex-shrink-0 [border-radius:255px_15px_225px_15px/15px_225px_15px_255px]">
+      <!-- Diagonal lines -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <svg class="w-full h-full text-gray-900" preserveAspectRatio="none" viewBox="0 0 100 100">
+          <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" stroke-width="1.5" />
+          <line x1="100" y1="0" x2="0" y2="100" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Content / Form section -->
+    <div class="flex flex-col items-start w-full max-w-md">
+      <h1 class="text-4xl sm:text-5xl font-normal mb-3 tracking-wide">
+        Stay in the loop
+      </h1>
+      
+      <p class="text-lg sm:text-xl text-gray-800 mb-8">
+        One email each Friday
+      </p>
+
+      <form class="w-full flex flex-col gap-6" onsubmit="event.preventDefault();">
+        <!-- Email Input -->
+        <div class="w-full border-2 border-gray-900 px-4 py-3 bg-transparent [border-radius:255px_15px_225px_15px/15px_225px_15px_255px]">
+          <input 
+            type="email" 
+            placeholder="Email address" 
+            class="w-full bg-transparent outline-none text-gray-800 placeholder-gray-800 text-lg"
+            required
+          >
+        </div>
+
+        <!-- Subscribe Button -->
+        <button 
+          type="submit" 
+          class="border-2 border-gray-900 px-8 py-3 bg-transparent hover:bg-gray-900 hover:text-white transition-colors text-lg self-start [border-radius:255px_15px_225px_15px/15px_225px_15px_255px]"
+        >
+          Subscribe
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>

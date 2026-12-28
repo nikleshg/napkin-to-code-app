@@ -1,0 +1,66 @@
+{
+  "signin": {
+    "seconds": 3.1,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "contact": {
+    "seconds": 4.1,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "landing": {
+    "seconds": 7.2,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "pricing": {
+    "seconds": 2.8,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "profile": {
+    "seconds": 2.6,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "gallery": {
+    "seconds": 4.9,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "search": {
+    "seconds": 5.5,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "checkout": {
+    "seconds": 5.0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "article": {
+    "seconds": 2.7,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "settings": {
+    "seconds": 4.0,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "newsletter": {
+    "seconds": 7.7,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "dashboard": {
+    "seconds": 2.8,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "booking": {
+    "seconds": 3.2,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "notfound": {
+    "seconds": 3.4,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "product": {
+    "seconds": 3.4,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "todo": {
+    "seconds": 2.7,
+    "model": "gemini-3.5-flash-lite"
+  }
+}

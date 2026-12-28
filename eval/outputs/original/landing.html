@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bean Street</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind config for custom font look if needed -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&display=swap');
+    body {
+      font-family: 'Caveat', cursive, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#fcfbf9] text-stone-900 min-h-screen flex flex-col justify-between p-6 sm:p-12">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center max-w-6xl mx-auto w-full">
+    <h1 class="text-3xl sm:text-4xl font-semibold tracking-wide">Bean Street</h1>
+    <div class="flex gap-4">
+      <button class="border-2 border-stone-900 px-6 py-2 rounded-lg text-xl tracking-wide shadow-sm hover:bg-stone-100 transition">
+        Menu
+      </button>
+      <button class="border-2 border-stone-900 px-6 py-2 rounded-lg text-xl tracking-wide shadow-sm hover:bg-stone-100 transition">
+        Visit
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center my-12">
+    <!-- Left Column: Text & CTA -->
+    <div class="flex flex-col items-start space-y-6">
+      <div class="space-y-3">
+        <h2 class="text-4xl sm:text-6xl font-semibold tracking-wide leading-tight">Fresh roasted daily</h2>
+        <p class="text-2xl sm:text-3xl text-stone-700 tracking-wide">Small batch coffee</p>
+      </div>
+      <button class="border-2 border-stone-900 px-8 py-3 rounded-lg text-2xl tracking-wide shadow-sm hover:bg-stone-900 hover:text-[#fcfbf9] transition">
+        Order now
+      </button>
+    </div>
+
+    <!-- Right Column: Wireframe Image Placeholder -->
+    <div class="w-full flex justify-center">
+      <div class="relative w-full max-w-md aspect-[4/5] border-2 border-stone-900 flex items-center justify-center bg-stone-50 shadow-sm overflow-hidden">
+        <!-- Diagonal cross lines -->
+        <div class="absolute inset-0 w-full h-full pointer-events-none">
+          <svg class="w-full h-full text-stone-900" preserveAspectRatio="none" viewBox="0 0 100 100">
+            <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" stroke-width="1.5" />
+            <line x1="0" y1="100" x2="100" y2="0" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer (optional spacing) -->
+  <footer class="max-w-6xl mx-auto w-full"></footer>
+
+</body>
+</html>

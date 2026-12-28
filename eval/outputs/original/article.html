@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The quiet garden</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Architects Daughter', cursive;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F7F4] text-neutral-800 min-h-screen flex flex-col justify-between p-6 sm:p-12">
+
+  <div class="max-w-4xl w-full mx-auto flex flex-col gap-6">
+    <!-- Back Button -->
+    <div>
+      <a href="#" class="inline-block border-2 border-neutral-800 px-5 py-1.5 rounded-[255px_15px_225px_15px/15px_225px_15px_255px] hover:bg-neutral-800 hover:text-white transition-colors text-lg tracking-wide">
+        Back
+      </a>
+    </div>
+
+    <!-- Header Section -->
+    <header class="flex flex-col gap-1 mt-2">
+      <h1 class="text-4xl sm:text-5xl tracking-wide font-normal">The quiet garden</h1>
+      <p class="text-xl sm:text-2xl text-neutral-700">By Sam Rivera</p>
+    </header>
+
+    <!-- Wireframe Image Placeholder with X -->
+    <div class="w-full aspect-[21/9] border-2 border-neutral-800 relative bg-white overflow-hidden my-2 shadow-[2px_2px_0px_0px_rgba(38,38,38,1)]">
+      <!-- Diagonal lines forming the 'X' -->
+      <div class="absolute inset-0 pointer-events-none">
+        <svg class="w-full h-full text-neutral-800" preserveAspectRatio="none" viewBox="0 0 100 100">
+          <line x1="0" y1="0" x2="100" y2="100" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+          <line x1="0" y1="100" x2="100" y2="0" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Story Text -->
+    <main>
+      <p class="text-2xl sm:text-3xl tracking-wide">Spring came early this year</p>
+    </main>
+  </div>
+
+</body>
+</html>

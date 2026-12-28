@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Wireframe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+  <style>
+    .font-sketch {
+      font-family: 'Architects Daughter', cursive;
+    }
+    /* Rough border simulation using multiple shadows and irregular radii */
+    .sketch-box {
+      border: 2px solid #222;
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+      box-shadow: 2px 3px 0px rgba(0, 0, 0, 0.05);
+    }
+    .sketch-btn {
+      border: 2px solid #222;
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+    }
+  </style>
+</head>
+<body class="bg-[#fcfbf9] text-neutral-800 font-sketch min-h-screen flex flex-col items-center justify-center p-4">
+
+  <div class="w-full max-w-sm flex flex-col items-center">
+    <!-- Header -->
+    <h1 class="text-4xl tracking-wide mb-10 text-neutral-900">Welcome back</h1>
+
+    <!-- Form -->
+    <form class="w-full flex flex-col items-center gap-6" onsubmit="event.preventDefault();">
+      
+      <!-- Email Input -->
+      <div class="w-full">
+        <input 
+          type="email" 
+          placeholder="Email" 
+          class="w-full px-5 py-3 bg-[#fdfdfd] sketch-box outline-none placeholder:text-neutral-500 text-lg"
+        >
+      </div>
+
+      <!-- Password Input -->
+      <div class="w-full">
+        <input 
+          type="password" 
+          placeholder="Password" 
+          class="w-full px-5 py-3 bg-[#fdfdfd] sketch-box outline-none placeholder:text-neutral-500 text-lg"
+        >
+      </div>
+
+      <!-- Sign In Button -->
+      <button 
+        type="submit" 
+        class="w-32 py-2 mt-2 bg-[#fdfdfd] sketch-btn text-lg hover:bg-neutral-100 transition-colors cursor-pointer active:translate-y-0.5"
+      >
+        Sign in
+      </button>
+
+    </form>
+
+    <!-- Forgot Password -->
+    <div class="mt-6">
+      <a href="#" class="text-lg hover:underline underline-offset-4">Forgot password?</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

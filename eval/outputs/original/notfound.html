@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Caveat (Handwritten style) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            handwritten: ['Caveat', 'cursive'],
+          },
+          colors: {
+            paper: '#FBF9F5',
+            sketch: '#222222',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-paper text-sketch font-handwritten min-h-screen flex flex-col items-center justify-center select-none overflow-hidden">
+
+  <main class="flex flex-col items-center text-center px-4">
+    <!-- 404 Header -->
+    <h1 class="text-7xl md:text-8xl tracking-wider mb-2">
+      404
+    </h1>
+
+    <!-- Page not found subtitle -->
+    <h2 class="text-4xl md:text-5xl mb-3 tracking-wide">
+      Page not found
+    </h2>
+
+    <!-- Helper text -->
+    <p class="text-2xl md:text-3xl text-sketch/80 mb-8">
+      Try heading home
+    </p>
+
+    <!-- Hand-drawn style button -->
+    <a href="#" class="inline-block px-8 py-3 text-2xl md:text-3xl tracking-wide border-2 border-sketch rounded-[255px_15px_225px_15px/15px_225px_15px_255px] hover:bg-sketch hover:text-paper transition-colors duration-200 shadow-sm">
+      Go home
+    </a>
+  </main>
+
+</body>
+</html>

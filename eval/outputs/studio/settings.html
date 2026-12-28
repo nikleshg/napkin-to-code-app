@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        .font-sketch {
+            font-family: 'Caveat', cursive;
+        }
+    </style>
+</head>
+<body class="bg-white min-h-screen text-gray-800 font-sketch text-2xl selection:bg-gray-200">
+    <main class="max-w-6xl mx-auto px-6 py-12 md:py-20">
+        <!-- Settings Title -->
+        <h1 class="text-5xl font-bold tracking-wide mb-12">Settings</h1>
+
+        <div class="flex flex-col md:flex-row gap-12 lg:gap-16 items-start">
+            <!-- Sidebar Navigation -->
+            <nav class="flex flex-col gap-4 w-full md:w-56 shrink-0">
+                <button type="button" class="w-full text-left px-6 py-3 border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-gray-50 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all bg-white font-medium">
+                    Account
+                </button>
+                <button type="button" class="w-full text-left px-6 py-3 border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-gray-50 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all bg-white font-medium">
+                    Privacy
+                </button>
+                <button type="button" class="w-full text-left px-6 py-3 border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-gray-50 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all bg-white font-medium">
+                    Billing
+                </button>
+            </nav>
+
+            <!-- Main Content Form -->
+            <form class="flex-1 w-full flex flex-col gap-8" onsubmit="event.preventDefault();">
+                <!-- Display name field -->
+                <div class="flex flex-col">
+                    <label for="display-name" class="sr-only">Display name</label>
+                    <input 
+                        type="text" 
+                        id="display-name" 
+                        placeholder="Display name" 
+                        class="w-full px-6 py-3 border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] focus:outline-none focus:ring-2 focus:ring-black placeholder:text-gray-800 bg-white"
+                    >
+                </div>
+
+                <!-- Website field -->
+                <div class="flex flex-col">
+                    <label for="website" class="sr-only">Website</label>
+                    <input 
+                        type="text" 
+                        id="website" 
+                        placeholder="Website" 
+                        class="w-full px-6 py-3 border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] focus:outline-none focus:ring-2 focus:ring-black placeholder:text-gray-800 bg-white"
+                    >
+                </div>
+
+                <!-- Save changes button -->
+                <div class="flex justify-end pt-2">
+                    <button 
+                        type="submit" 
+                        class="px-8 py-3 border-2 border-black rounded-lg shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-gray-50 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] transition-all bg-white font-medium"
+                    >
+                        Save changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

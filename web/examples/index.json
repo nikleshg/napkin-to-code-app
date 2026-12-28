@@ -1,0 +1,6 @@
+[
+  { "title": "Photo of a real sketch", "sketch": "login.jpg", "html": "login.html", "model": "gemini-3.5-flash-lite" },
+  { "title": "Landing page", "sketch": "landing.png", "html": "landing.html", "model": "gemini-3.5-flash-lite" },
+  { "title": "Checkout", "sketch": "checkout.png", "html": "checkout.html", "model": "gemini-3.5-flash-lite" },
+  { "title": "Settings", "sketch": "settings.png", "html": "settings.html", "model": "gemini-3.5-flash-lite" }
+]
