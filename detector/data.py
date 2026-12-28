@@ -76,7 +76,9 @@ class Synthetic(Dataset):
         scale = rng.uniform(0.6, 1.0) if self.augment else 1.0
         at = (rng.random(), rng.random()) if self.augment else (0.0, 0.0)
         canvas, f, left, top = letterbox(image, scale, at)
-        moved = [(n, a * f + left, b * f + top, c * f + left, d * f + top) for n, a, b, c, d in boxes]
+        moved = [
+            (n, a * f + left, b * f + top, c * f + left, d * f + top) for n, a, b, c, d in boxes
+        ]
         return (to_tensor(canvas), *targets(moved))
 
 

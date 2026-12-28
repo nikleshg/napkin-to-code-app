@@ -71,7 +71,8 @@ class Pen:
         for i in range(steps + 1):
             t = i / steps
             off = bow * math.sin(math.pi * t) + rng.uniform(-jitter, jitter)
-            points.append((a[0] + (b[0] - a[0]) * t - dy * off, a[1] + (b[1] - a[1]) * t + dx * off))
+            x = a[0] + (b[0] - a[0]) * t - dy * off
+            points.append((x, a[1] + (b[1] - a[1]) * t + dx * off))
         self.draw.line(points, fill=self.ink, width=width or self.width, joint="curve")
 
     def rect(self, x1, y1, x2, y2, rounded=False):
@@ -404,7 +405,8 @@ def paper_and_photo(ink: Image.Image, boxes, rng: random.Random, clean: bool):
         light = rng.uniform(0.72, 1.05) + rng.uniform(0, 0.4) * ramp
         if rng.random() < 0.3:
             shadow = np.ones((h, w), np.float32)
-            pts = np.int32([[rng.uniform(-0.3, 1.3) * w, rng.uniform(-0.3, 1.3) * h] for _ in "1234"])
+            corners = [(rng.uniform(-0.3, 1.3), rng.uniform(-0.3, 1.3)) for _ in "1234"]
+            pts = np.int32([[a * w, b * h] for a, b in corners])
             cv2.fillPoly(shadow, [pts], rng.uniform(0.6, 0.85))
             light *= cv2.GaussianBlur(shadow, (0, 0), rng.uniform(1, 15))
         page = np.clip(page * light[..., None], 0, 255).astype(np.uint8)
