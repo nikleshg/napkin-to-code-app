@@ -42,6 +42,10 @@ def test_keeps_the_first_page_when_the_reply_is_unusable():
 
 def test_tall_sketches_are_rendered_at_phone_width():
     seen = []
-    self_correct(Model("NO CHANGES"), sketch((300, 600)), PAGE,
-                 render=lambda html, portrait: seen.append(portrait) or b"")
+    self_correct(
+        Model("NO CHANGES"),
+        sketch((300, 600)),
+        PAGE,
+        render=lambda html, portrait: seen.append(portrait) or b"",
+    )
     assert seen == [True]

@@ -29,8 +29,14 @@ def run(forward: Callable, image: Image.Image) -> list[tuple]:
     canvas, factor, left, top = letterbox(image)
     outputs = forward(to_tensor(canvas)[None])
     return [
-        (CLASSES[c], score, (a - left) / factor, (b - top) / factor,
-         (x - left) / factor, (y - top) / factor)
+        (
+            CLASSES[c],
+            score,
+            (a - left) / factor,
+            (b - top) / factor,
+            (x - left) / factor,
+            (y - top) / factor,
+        )
         for c, score, a, b, x, y in decode(*outputs)[0]
     ]
 

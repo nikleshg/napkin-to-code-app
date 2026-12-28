@@ -7,6 +7,7 @@ import math
 import random
 from pathlib import Path
 
+import cv2
 import numpy as np
 import torch
 from PIL import Image
@@ -60,6 +61,12 @@ def targets(boxes: list[tuple]):
     return tuple(torch.from_numpy(a) for a in (heat, size, offset, mask))
 
 
+def one_thread(_worker: int) -> None:
+    """Loader workers already run side by side; their own thread pools only fight each other."""
+    cv2.setNumThreads(0)
+    torch.set_num_threads(1)
+
+
 class Synthetic(Dataset):
     """Freshly drawn pages; `start` keeps epochs and the validation set from repeating."""
 
@@ -79,7 +86,16 @@ class Synthetic(Dataset):
         moved = [
             (n, a * f + left, b * f + top, c * f + left, d * f + top) for n, a, b, c, d in boxes
         ]
-        return (to_tensor(canvas), *targets(moved))
+        # Small to hand between processes: pixels as bytes, boxes as a list. Heatmaps are
+        # built in the training process; shipping them made the loader ten times slower.
+        return torch.from_numpy(np.array(canvas)).permute(2, 0, 1), moved
+
+
+def collate(samples):
+    """A batch as NumPy arrays: passing torch tensors between processes is ~18x slower on macOS."""
+    images = np.stack([image.numpy() for image, _ in samples])
+    goals = [targets(boxes) for _, boxes in samples]
+    return (images, *(np.stack([g[i].numpy() for g in goals]) for i in range(4)))
 
 
 def load_real(root: Path, split: str) -> list[dict]:

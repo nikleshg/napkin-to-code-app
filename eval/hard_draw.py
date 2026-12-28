@@ -101,8 +101,9 @@ def ink_page(name: str) -> Image.Image:
     taken = [box for _, _, box in SPECS[name]]
     for _ in range(200):  # one scribble, somewhere empty
         x, y = rng.uniform(30, size[0] - 160), rng.uniform(30, size[1] - 60)
-        clear = all(x > bx + bw or x + 120 < bx or y > by + bh or y + 36 < by
-                    for bx, by, bw, bh in taken)
+        clear = all(
+            x > bx + bw or x + 120 < bx or y > by + bh or y + 36 < by for bx, by, bw, bh in taken
+        )
         if clear:
             hand.scribble(x, y, 120, 36)
             break
@@ -115,12 +116,18 @@ def photograph(image: Image.Image, seed: str) -> Image.Image:
     w, h = image.size
     pad_x, pad_y = int(w * 0.09), int(h * 0.09)
     src = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
-    dst = np.float32([[x + pad_x + rng.uniform(-0.045, 0.045) * w,
-                       y + pad_y + rng.uniform(-0.045, 0.045) * h] for x, y in src])
+    dst = np.float32(
+        [
+            [x + pad_x + rng.uniform(-0.045, 0.045) * w, y + pad_y + rng.uniform(-0.045, 0.045) * h]
+            for x, y in src
+        ]
+    )
     desk = rng.choice([(96, 72, 50), (52, 56, 60), (150, 150, 146), (188, 170, 140)])
     page = cv2.warpPerspective(
-        np.asarray(image), cv2.getPerspectiveTransform(src, dst),
-        (w + 2 * pad_x, h + 2 * pad_y), borderValue=desk,
+        np.asarray(image),
+        cv2.getPerspectiveTransform(src, dst),
+        (w + 2 * pad_x, h + 2 * pad_y),
+        borderValue=desk,
     ).astype(np.float32)
     H, W = page.shape[:2]
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -128,8 +135,9 @@ def photograph(image: Image.Image, seed: str) -> Image.Image:
     ramp = (xx / W - 0.5) * math.cos(angle) + (yy / H - 0.5) * math.sin(angle)
     light = 0.9 + rng.uniform(0.2, 0.42) * ramp
     shadow = np.ones((H, W), np.float32)
-    corners = np.int32([[W * rng.uniform(0.4, 1.2), -10], [W + 10, -10],
-                        [W + 10, H * rng.uniform(0.4, 1.0)]])
+    corners = np.int32(
+        [[W * rng.uniform(0.4, 1.2), -10], [W + 10, -10], [W + 10, H * rng.uniform(0.4, 1.0)]]
+    )
     cv2.fillPoly(shadow, [corners], rng.uniform(0.62, 0.8))
     light *= cv2.GaussianBlur(shadow, (0, 0), rng.uniform(4, 18))
     page = cv2.GaussianBlur(page * light[..., None], (0, 0), rng.uniform(0.6, 1.3))

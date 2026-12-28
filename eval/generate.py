@@ -57,11 +57,13 @@ def ollama(model: str, jpeg: bytes) -> str:
         "stream": False,
         "think": False,
         "options": {"temperature": 0, "num_ctx": 16384, "num_predict": 8192},
-        "messages": [{
-            "role": "user",
-            "content": PROMPTS["generate"],
-            "images": [base64.b64encode(jpeg).decode()],
-        }],
+        "messages": [
+            {
+                "role": "user",
+                "content": PROMPTS["generate"],
+                "images": [base64.b64encode(jpeg).decode()],
+            }
+        ],
     }
     request = urllib.request.Request(
         OLLAMA, json.dumps(body).encode(), {"Content-Type": "application/json"}

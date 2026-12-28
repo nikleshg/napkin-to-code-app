@@ -15,7 +15,7 @@ from torchvision.models import MobileNet_V3_Large_Weights, mobilenet_v3_large
 from . import CLASSES, STRIDE
 
 TAPS = {3: 24, 6: 40, 12: 112, 16: 960}  # feature index -> channels, strides 4, 8, 16, 32
-WIDTH = 96
+WIDTH = 64
 
 
 def block(channels_in: int, channels_out: int) -> nn.Sequential:
@@ -27,10 +27,10 @@ def block(channels_in: int, channels_out: int) -> nn.Sequential:
     )
 
 
-def head(outputs: int, bias: float = 0.0) -> nn.Sequential:
-    last = nn.Conv2d(WIDTH, outputs, 1)
-    nn.init.constant_(last.bias, bias)
-    return nn.Sequential(block(WIDTH, WIDTH), block(WIDTH, WIDTH), last)
+def head(outputs: int, bias: float = 0.0) -> nn.Conv2d:
+    layer = nn.Conv2d(WIDTH, outputs, 1)
+    nn.init.constant_(layer.bias, bias)
+    return layer
 
 
 class Detector(nn.Module):
@@ -40,6 +40,8 @@ class Detector(nn.Module):
         self.features = mobilenet_v3_large(weights=weights).features
         self.lateral = nn.ModuleList([nn.Conv2d(c, WIDTH, 1) for c in TAPS.values()])
         self.smooth = nn.ModuleList([block(WIDTH, WIDTH) for _ in range(len(TAPS) - 1)])
+        # One shared trunk: at stride 4 every extra layer is expensive to train and to run.
+        self.trunk = nn.Sequential(block(WIDTH, WIDTH), block(WIDTH, WIDTH))
         self.heat = head(len(CLASSES), bias=-4.6)  # start out predicting "nothing here"
         self.size = head(2, bias=2.5)  # log(width / stride), log(height / stride)
         self.offset = head(2, bias=0.5)
@@ -54,6 +56,7 @@ class Detector(nn.Module):
         for i in range(len(taps) - 2, -1, -1):
             up = F.interpolate(x, size=taps[i].shape[-2:], mode="nearest")
             x = self.smooth[i](up + self.lateral[i](taps[i]))
+        x = self.trunk(x)
         return self.heat(x), self.size(x), self.offset(x)
 
 

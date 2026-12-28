@@ -19,10 +19,18 @@ from .hard_specs import SPECS as HARD_SPECS
 from .specs import SPECS
 
 HERE = Path(__file__).parent
-SUITES = {"easy": (SPECS, "outputs", "results.json"),
-          "hard": (HARD_SPECS, "outputs-hard", "results-hard.json")}
-KINDS = {"title": "text", "text": "text", "button": "button", "input": "input",
-         "image": "image", "check": "check"}  # "card" is a container and is not matched
+SUITES = {
+    "easy": (SPECS, "outputs", "results.json"),
+    "hard": (HARD_SPECS, "outputs-hard", "results-hard.json"),
+}
+KINDS = {
+    "title": "text",
+    "text": "text",
+    "button": "button",
+    "input": "input",
+    "image": "image",
+    "check": "check",
+}  # "card" is a container and is not matched
 NEAR = 0.2  # furthest a match may be, as a share of the content's width and height
 VIEWPORT = {"width": 1200, "height": 900}
 
@@ -75,8 +83,9 @@ def _unit(points: list[tuple]) -> list[tuple]:
 
 def structure(elements, probe) -> dict:
     """How many sketch elements have a same-kind element in about the same place, and back."""
-    wanted = _unit([(KINDS[k], x + w / 2, y + h / 2)
-                    for k, _, (x, y, w, h) in elements if k in KINDS])
+    wanted = _unit(
+        [(KINDS[k], x + w / 2, y + h / 2) for k, _, (x, y, w, h) in elements if k in KINDS]
+    )
     got = _unit([(e["kind"], e["x"], e["y"]) for e in probe["all"]])
     pairs = sorted(
         (((a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2) ** 0.5, i, j)
@@ -107,10 +116,12 @@ def score_page(page, html: str, elements) -> dict:
     probe = page.evaluate(PROBE, wanted)
     result = checks(elements, probe)
     every = [v for values in result.values() for v in values]
-    return {"score": rate(every), "passed": sum(every), "total": len(every),
-            "structure": structure(elements, probe)} | {
-        name: {"passed": sum(v), "total": len(v)} for name, v in result.items()
-    }
+    return {
+        "score": rate(every),
+        "passed": sum(every),
+        "total": len(every),
+        "structure": structure(elements, probe),
+    } | {name: {"passed": sum(v), "total": len(v)} for name, v in result.items()}
 
 
 def main() -> None:
@@ -143,8 +154,12 @@ def main() -> None:
                 for k in ("matched", "expected", "on_page")
             )
             report[folder.name] = {
-                "structure": {"matched": matched, "expected": expected, "on_page": on_page,
-                              "f1": f1(matched, expected, on_page)},
+                "structure": {
+                    "matched": matched,
+                    "expected": expected,
+                    "on_page": on_page,
+                    "f1": f1(matched, expected, on_page),
+                },
                 "sketches": len(pages),
                 "checks_passed": passed,
                 "checks_total": total,

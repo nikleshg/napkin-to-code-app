@@ -310,9 +310,9 @@ class Page:
             pad = u * rng.uniform(2, 4)
             self.stack(x1 + pad, y1 + pad, x2 - pad, y2 - pad, depth + 1)
             return
-        kind = rng.choices(
-            ["text", "button", "input", "image", "distractor"], [34, 27, 17, 14, 8]
-        )[0]
+        kind = rng.choices(["text", "button", "input", "image", "distractor"], [34, 27, 17, 14, 8])[
+            0
+        ]
         if kind == "text":
             self.text(x1, y1, x2, y1 + h * rng.uniform(0.6, 1.0))
             return
@@ -382,8 +382,10 @@ def paper_and_photo(ink: Image.Image, boxes, rng: random.Random, clean: bool):
         tilt = 0.035
         dst = np.float32(
             [
-                [x + margin[0] * w + rng.uniform(-tilt, tilt) * w,
-                 y + margin[1] * h + rng.uniform(-tilt, tilt) * h]
+                [
+                    x + margin[0] * w + rng.uniform(-tilt, tilt) * w,
+                    y + margin[1] * h + rng.uniform(-tilt, tilt) * h,
+                ]
                 for x, y in src
             ]
         )

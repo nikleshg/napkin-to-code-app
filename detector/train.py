@@ -16,7 +16,7 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
 from . import CLASSES
-from .data import Synthetic
+from .data import MEAN, STD, Synthetic, collate, one_thread
 from .evaluate import REAL_CLASSES, real_pages, synthetic_pages, torch_forward
 from .metrics import summarize
 from .model import Detector
@@ -54,9 +54,13 @@ def main() -> None:
     warmup = 300
     schedule = torch.optim.lr_scheduler.LambdaLR(
         optimizer,
-        lambda s: min(1, (s + 1) / warmup)
-        * (0.02 + 0.98 * 0.5 * (1 + math.cos(math.pi * min(1, s / steps)))),
+        lambda s: (
+            min(1, (s + 1) / warmup)
+            * (0.02 + 0.98 * 0.5 * (1 + math.cos(math.pi * min(1, s / steps))))
+        ),
     )
+    mean = torch.tensor(MEAN, device=device)[None, :, None, None]
+    std = torch.tensor(STD, device=device)[None, :, None, None]
     history, best, first = [], -1.0, 0
     resume = args.out / "resume.pth"
     if resume.exists():  # pick up after a flat battery or a closed lid
@@ -72,12 +76,15 @@ def main() -> None:
             Synthetic(args.per_epoch, epoch * args.per_epoch, augment=True),
             batch_size=args.batch_size,
             num_workers=args.workers,
+            worker_init_fn=one_thread,
+            collate_fn=collate,
             drop_last=True,
         )
         model.train()
         total = 0.0
         for batch in loader:
-            x, *goal = (t.to(device) for t in batch)
+            x, *goal = (torch.from_numpy(a).to(device) for a in batch)
+            x = (x.float() / 255 - mean) / std
             optimizer.zero_grad(set_to_none=True)
             loss = loss_of(model(x), *goal)
             loss.backward()
@@ -90,8 +97,11 @@ def main() -> None:
             forward = torch_forward(model.eval(), device)
             synth = summarize(synthetic_pages(forward, 200), CLASSES, 0.3)
             real = summarize(real_pages(forward, "dev"), REAL_CLASSES, 0.3)
-            row |= {"synthetic_map50": synth["map50"], "real_dev_map50": real["map50"],
-                    "real_dev_ap": {k: v["ap50"] for k, v in real["per_class"].items()}}
+            row |= {
+                "synthetic_map50": synth["map50"],
+                "real_dev_map50": real["map50"],
+                "real_dev_ap": {k: v["ap50"] for k, v in real["per_class"].items()},
+            }
             torch.save(model.state_dict(), args.out / "last.pth")
             if real["map50"] > best:
                 best = real["map50"]
@@ -99,9 +109,14 @@ def main() -> None:
         row["minutes"] = round((time.time() - started) / 60, 1)
         history.append(row)
         (args.out / "history.json").write_text(json.dumps(history, indent=1))
-        state = {"model": model.state_dict(), "optimizer": optimizer.state_dict(),
-                 "schedule": schedule.state_dict(), "history": history, "best": best,
-                 "epoch": epoch + 1}
+        state = {
+            "model": model.state_dict(),
+            "optimizer": optimizer.state_dict(),
+            "schedule": schedule.state_dict(),
+            "history": history,
+            "best": best,
+            "epoch": epoch + 1,
+        }
         torch.save(state, resume.with_suffix(".tmp"))
         resume.with_suffix(".tmp").replace(resume)
         print(json.dumps(row), flush=True)
