@@ -78,7 +78,11 @@ class Synthetic(Dataset):
 
     def __getitem__(self, i: int):
         seed = self.start + i
-        image, boxes = render(seed)
+        try:
+            image, boxes = render(seed)
+        except ValueError as error:  # one impossible shape must not end a long run
+            print(f"seed {seed} could not be drawn: {error}", flush=True)
+            image, boxes = render(seed + 50_000_000)
         rng = random.Random(-seed - 1)
         scale = rng.uniform(0.6, 1.0) if self.augment else 1.0
         at = (rng.random(), rng.random()) if self.augment else (0.0, 0.0)

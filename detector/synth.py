@@ -77,8 +77,8 @@ class Pen:
 
     def rect(self, x1, y1, x2, y2, rounded=False):
         rng = self.rng
-        if rounded:
-            r = min(x2 - x1, y2 - y1) * rng.uniform(0.2, 0.5)
+        if rounded and min(x2 - x1, y2 - y1) >= 8:
+            r = min(x2 - x1, y2 - y1) * rng.uniform(0.2, 0.45)
             self.draw.rounded_rectangle((x1, y1, x2, y2), r, outline=self.ink, width=self.width)
             return
         skew = rng.uniform(0, min(6, (y2 - y1) * 0.08))
