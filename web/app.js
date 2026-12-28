@@ -1,3 +1,4 @@
+import * as detector from "./detector/detect.js";
 import * as browserGemini from "./gemini.js";
 import { guardPreview } from "./lib.js";
 import { createSketchpad } from "./sketchpad.js";
@@ -15,6 +16,7 @@ const state = {
   view: "preview",
   busy: false,
   server: false, // true when served by napkin/server.py
+  engine: "detector", // "detector" (free, in the browser) or "gemini"
   prompts: null,
 };
 
@@ -97,9 +99,10 @@ function visitorKey() {
   return key;
 }
 
-async function run(label, viaServer, viaBrowser) {
-  const key = state.server ? null : visitorKey();
-  if (!state.server && !key) return false;
+// `local` runs entirely in this tab, so it needs neither a server nor a key.
+async function run(label, viaServer, viaBrowser, local = false) {
+  const key = state.server || local ? null : visitorKey();
+  if (!state.server && !local && !key) return false;
   state.busy = true;
   update();
   const started = Date.now();
@@ -107,7 +110,7 @@ async function run(label, viaServer, viaBrowser) {
   tick();
   const timer = setInterval(tick, 1000);
   try {
-    const html = await (state.server ? viaServer() : viaBrowser(key));
+    const html = await (state.server && !local ? viaServer() : viaBrowser(key));
     state.versions.push({ label: `v${state.versions.length + 1}`, html });
     show(state.versions.length - 1);
     say(`Done in ${Math.round((Date.now() - started) / 1000)} s.`);
@@ -124,6 +127,10 @@ async function run(label, viaServer, viaBrowser) {
 
 async function generate() {
   const jpeg = await sketchBlob();
+  if (state.engine === "detector") {
+    await run("Finding the elements", null, () => detector.generate(jpeg), true);
+    return;
+  }
   const form = new FormData();
   form.append("file", jpeg, "sketch.jpg");
   await run(
@@ -148,6 +155,12 @@ async function refine(event) {
 
 function pick(selector, chosen) {
   for (const button of all(selector)) button.setAttribute("aria-pressed", String(button === chosen));
+}
+
+function setEngine(engine) {
+  state.engine = engine;
+  pick("[data-engine]", document.querySelector(`[data-engine="${engine}"]`));
+  for (const note of all("[data-engine-note]")) note.hidden = note.dataset.engineNote !== engine;
 }
 
 function setSource(source) {
@@ -190,6 +203,7 @@ function listen() {
   for (const b of all("[data-tool]")) b.addEventListener("click", () => (pick("[data-tool]", b), pad.setTool(b.dataset.tool)));
   for (const b of all("[data-view]")) b.addEventListener("click", () => { pick("[data-view]", b); state.view = b.dataset.view; update(); fit(); });
   for (const b of all("[data-width]")) b.addEventListener("click", () => { pick("[data-width]", b); state.width = Number(b.dataset.width); fit(); });
+  for (const b of all("[data-engine]")) b.addEventListener("click", () => setEngine(b.dataset.engine));
   $("undo").addEventListener("click", pad.undo);
   $("clear").addEventListener("click", pad.clear);
   $("generate").addEventListener("click", generate);
@@ -239,6 +253,7 @@ async function start() {
     state.server = false;
   }
   $("key-button").hidden = state.server;
+  if (state.server) setEngine("gemini");
   try {
     const examples = await (await fetch("examples/index.json")).json();
     $("examples").replaceChildren(
