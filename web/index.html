@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Napkin-to-Code</title>
   <meta name="description" content="Draw a wireframe or photograph one, and get a working web page back.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%232b44d6'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231640b8'/></svg>">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
     <div>
-      <h1>Napkin-to-Code</h1>
-      <p>Draw a wireframe, or photograph one. Get a working web page back.</p>
+      <h1>Napkin<span>to</span>Code</h1>
+      <p>Pencil a wireframe. Get it inked as a working web page.</p>
     </div>
-    <button type="button" id="key-button" hidden>Add Gemini key</button>
+    <button type="button" id="key-button" class="on-blue" hidden>Add Gemini key</button>
     <a href="https://github.com/nikleshg/napkin-to-code-app">GitHub</a>
   </header>
 
   <nav class="examples" aria-label="Examples">
-    <span>Examples, no key needed:</span>
+    <p>Try a finished one.<br> No key needed.</p>
     <ul id="examples"></ul>
   </nav>
 
@@ -31,12 +31,12 @@
           <button type="button" data-source="photo" aria-pressed="false">Photo</button>
         </div>
         <div class="tools" id="draw-tools">
-          <button type="button" data-tool="pen" aria-pressed="true">Pen</button>
-          <button type="button" data-tool="box" aria-pressed="false">Box</button>
-          <button type="button" data-tool="image" aria-pressed="false">Image</button>
-          <button type="button" data-tool="erase" aria-pressed="false">Erase</button>
-          <button type="button" id="undo">Undo</button>
-          <button type="button" id="clear">Clear</button>
+          <button type="button" data-tool="pen" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/></svg><span>Pen</span></button>
+          <button type="button" data-tool="box" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12"/></svg><span>Box</span></button>
+          <button type="button" data-tool="image" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M4 5l16 14M20 5L4 19"/></svg><span>Image</span></button>
+          <button type="button" data-tool="erase" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19l-4-4 10-10 6 6-8 8zM9 10l6 6M12 19h8"/></svg><span>Erase</span></button>
+          <button type="button" id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7L4 12l5 5"/><path d="M4 12h10a5 5 0 010 10"/></svg><span>Undo</span></button>
+          <button type="button" id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg><span>Clear</span></button>
         </div>
       </div>
       <div class="surface" id="surface">
@@ -67,7 +67,10 @@
         </div>
       </div>
       <div class="surface" id="output">
-        <p class="placeholder" id="placeholder">Your page appears here.</p>
+        <div class="placeholder" id="placeholder">
+          <p><strong>Nothing inked yet.</strong><br>Draw on the left, add a photo, or open an example above.</p>
+        </div>
+        <div class="inking" id="inking" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
         <div class="frame" id="frame" hidden>
           <iframe id="preview" title="Generated page preview" sandbox="allow-scripts"></iframe>
         </div>

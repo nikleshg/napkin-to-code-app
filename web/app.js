@@ -28,7 +28,8 @@ function update() {
   $("copy").disabled = $("download").disabled = !html;
   $("instruction").disabled = state.busy || !html;
   $("refine").querySelector("button").disabled = state.busy || !html;
-  $("placeholder").hidden = Boolean(html);
+  $("placeholder").hidden = Boolean(html) || state.busy;
+  $("inking").hidden = !state.busy;
   $("frame").hidden = !html || state.view !== "preview";
   $("code").hidden = !html || state.view !== "code";
 }
@@ -48,6 +49,9 @@ function show(index) {
   state.current = index;
   const { html } = state.versions[index];
   $("preview").srcdoc = guardPreview(html);
+  $("frame").classList.remove("reveal");
+  void $("frame").offsetWidth; // restart the wipe
+  $("frame").classList.add("reveal");
   $("code").textContent = html;
   $("versions").replaceChildren(
     ...state.versions.map((version, i) => {
@@ -240,13 +244,21 @@ async function start() {
     $("examples").replaceChildren(
       ...examples.map((example) => {
         const item = document.createElement("li");
-        const button = Object.assign(document.createElement("button"), { type: "button", textContent: example.title });
-        button.addEventListener("click", () => loadExample(example));
+        const button = Object.assign(document.createElement("button"), { type: "button" });
+        const thumb = Object.assign(new Image(), { src: `examples/${example.sketch}`, alt: "" });
+        button.append(thumb, Object.assign(document.createElement("span"), { textContent: example.title }));
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => {
+          for (const other of $("examples").querySelectorAll("button")) {
+            other.setAttribute("aria-pressed", String(other === button));
+          }
+          loadExample(example);
+        });
         item.append(button);
         return item;
       }),
     );
-    if (examples.length) await loadExample(examples[0]);
+    if (examples.length) $("examples").querySelector("button").click();
   } catch {
     document.querySelector(".examples").hidden = true;
   }
