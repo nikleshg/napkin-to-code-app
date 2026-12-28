@@ -4,7 +4,6 @@ never redone, so nothing is paid for twice.
 python -m eval.generate studio                        # Gemini, the prompt the app ships with
 python -m eval.generate original                      # the first version's one-line prompt
 python -m eval.generate studio --suite hard --model gemini-3.8-flash
-python -m eval.generate check --suite hard            # one self-check of each "studio" page
 python -m eval.generate ollama --suite hard --model qwen3-vl:8b      # local, free
 python -m eval.generate detector --suite hard         # our detector in a real browser, free
 
@@ -33,7 +32,6 @@ from napkin.generator import (
     extract_html,
     prepare_image,
 )
-from napkin.selfcheck import self_correct
 
 from .score import SUITES
 
@@ -108,7 +106,7 @@ def detector_pages(sketches: dict[str, Path], save) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("variant", choices=["original", "studio", "check", "ollama", "detector"])
+    ap.add_argument("variant", choices=["original", "studio", "ollama", "detector"])
     ap.add_argument("--suite", choices=list(SUITES), default="easy")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--only", nargs="*")
@@ -119,12 +117,7 @@ def main() -> None:
     specs, outputs, _ = SUITES[args.suite]
     source, extension = SKETCHES[args.suite]
     out = HERE / outputs / folder_name(args.variant, args.model)
-    drafts = HERE / outputs / folder_name("studio", args.model)
     names = [n for n in (args.only or specs) if not (out / f"{n}.html").exists()]
-    if args.variant == "check":
-        missing = [n for n in names if not (drafts / f"{n}.html").exists()]
-        if missing and not args.dry_run:
-            raise SystemExit(f"Generate the studio drafts first; missing: {', '.join(missing)}")
     print(f"{len(names)} pages to generate in {out.relative_to(HERE.parent)}", flush=True)
     if args.dry_run or not names:
         return
@@ -146,14 +139,10 @@ def main() -> None:
     generator = None if args.variant == "ollama" else GeminiGenerator(model=args.model)
     for name, path in paths.items():
         jpeg = prepare_image(path.read_bytes())
-        started, extra = time.time(), {}
+        started = time.time()
         try:
             if args.variant == "ollama":
                 html = ollama(args.model, jpeg)
-            elif args.variant == "check":
-                draft = (drafts / f"{name}.html").read_text()
-                html, changed = self_correct(generator, jpeg, draft)
-                extra = {"changed": bool(changed)}
             else:
                 from google.genai import types
 
@@ -163,7 +152,7 @@ def main() -> None:
         except Exception as error:  # keep going; a missing page is visible in the results
             print(f"{name}: {error}", flush=True)
             continue
-        save(name, html, time.time() - started, **extra)
+        save(name, html, time.time() - started)
 
 
 if __name__ == "__main__":
