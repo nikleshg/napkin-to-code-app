@@ -66,7 +66,7 @@ function leaf(node, unit) {
     const lines = Math.round(height(node) / (unit * 1.3));
     if (lines >= 3) {
       const bars = Array.from({ length: Math.min(lines, 10) }, (_, i) => `<i style="width:${[100, 92, 96, 70][i % 4]}%"></i>`);
-      return `<div class="paragraph" role="img" aria-label="Paragraph">${bars.join("")}</div>`;
+      return `<div class="paragraph"><span class="sr">Paragraph</span>${bars.join("")}</div>`;
     }
     return height(node) > unit * 1.45 ? "<h2>Heading</h2>" : "<p>Text</p>";
   }
@@ -139,6 +139,7 @@ img{object-fit:fill;height:auto}
 h2,p{margin:0;white-space:nowrap;overflow:hidden}
 h2{font-size:1.5rem;line-height:1.2}
 .card{border:1px solid #d5d9e2;border-radius:12px;padding:12px 0;min-height:40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .paragraph i{display:block;height:9px;margin:0 0 10px;border-radius:5px;background:#cfd4de}
 @media (max-width:600px){.row{display:block}.row>*{width:100%!important;margin-left:0!important;margin-bottom:12px}}
 </style>

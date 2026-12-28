@@ -57,9 +57,17 @@ def main() -> None:
         lambda s: min(1, (s + 1) / warmup)
         * (0.02 + 0.98 * 0.5 * (1 + math.cos(math.pi * min(1, s / steps)))),
     )
-    history, best = [], -1.0
-    started = time.time()
-    for epoch in range(args.epochs):
+    history, best, first = [], -1.0, 0
+    resume = args.out / "resume.pth"
+    if resume.exists():  # pick up after a flat battery or a closed lid
+        saved = torch.load(resume, map_location=device, weights_only=True)
+        model.load_state_dict(saved["model"])
+        optimizer.load_state_dict(saved["optimizer"])
+        schedule.load_state_dict(saved["schedule"])
+        history, best, first = saved["history"], saved["best"], saved["epoch"]
+        print(f"Resuming after epoch {first}", flush=True)
+    started = time.time() - (history[-1]["minutes"] * 60 if history else 0)
+    for epoch in range(first, args.epochs):
         loader = DataLoader(
             Synthetic(args.per_epoch, epoch * args.per_epoch, augment=True),
             batch_size=args.batch_size,
@@ -91,6 +99,11 @@ def main() -> None:
         row["minutes"] = round((time.time() - started) / 60, 1)
         history.append(row)
         (args.out / "history.json").write_text(json.dumps(history, indent=1))
+        state = {"model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                 "schedule": schedule.state_dict(), "history": history, "best": best,
+                 "epoch": epoch + 1}
+        torch.save(state, resume.with_suffix(".tmp"))
+        resume.with_suffix(".tmp").replace(resume)
         print(json.dumps(row), flush=True)
 
 

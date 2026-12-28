@@ -25,6 +25,22 @@
     return { x: r.x + r.width / 2, y: r.y + r.height / 2, clickable: Boolean(el.closest(clickable)) };
   });
   const fields = elements.filter((el) => el.matches("textarea, select, input:not([type=submit]):not([type=button]):not([type=hidden])"));
-  const images = elements.filter((el) => el.matches("img, svg, [role=img]") && box(el).width >= 80 && box(el).height >= 80);
-  return { found, fields: fields.length, images: images.length };
+  const images = elements.filter((el) => el.matches("img, svg, [role=img]") && box(el).width >= 48 && box(el).height >= 48);
+  // Everything on the page by kind and position, for the check that needs no reading.
+  const at = (kind) => (el) => { const r = box(el); return { kind, x: r.x + r.width / 2, y: r.y + r.height / 2 + window.scrollY }; };
+  const isCheck = (el) => el.matches("input[type=checkbox], input[type=radio]");
+  const buttons = [...document.body.querySelectorAll('button, a, input[type=submit], input[type=button], [role=button]')]
+    .filter((el) => visible(el) && !el.querySelector("img, h1, h2, h3, p, button") && !el.parentElement.closest("button, a"));
+  const pictures = images.filter((el) => !el.closest("button, a, [role=button]") && !el.parentElement.closest("svg, [role=img]"));
+  const writing = elements.filter((el) => !el.closest("button, a, [role=button], select, textarea, svg, label:has(input[type=checkbox]), label:has(input[type=radio])")
+    && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
+    .filter((el) => !el.matches("label") || !el.control);
+  const all = [
+    ...buttons.map(at("button")),
+    ...fields.filter((el) => !isCheck(el)).map(at("input")),
+    ...fields.filter(isCheck).map(at("check")),
+    ...pictures.map(at("image")),
+    ...writing.map(at("text")),
+  ];
+  return { found, fields: fields.filter((el) => !isCheck(el)).length, checks: fields.filter(isCheck).length, images: images.length, all };
 }
