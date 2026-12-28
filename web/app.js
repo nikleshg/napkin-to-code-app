@@ -237,6 +237,7 @@ function listen() {
     const key = $("key").value.trim();
     if ($("key-dialog").returnValue === "save" && key) {
       sessionStorage.setItem(KEY, key);
+      setEngine("gemini");
       say("Key saved for this tab. Press Build page.");
     }
     $("key").value = "";
@@ -254,7 +255,7 @@ async function start() {
     state.server = false;
   }
   $("key-button").hidden = state.server;
-  if (state.server) setEngine("gemini");
+  if (state.server || sessionStorage.getItem(KEY)) setEngine("gemini");
   try {
     const examples = await (await fetch("examples/index.json")).json();
     $("examples").replaceChildren(
